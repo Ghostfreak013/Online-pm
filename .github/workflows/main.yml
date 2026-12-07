@@ -75,6 +75,22 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Apply Custom App Icon & Splash Screen
+        run: |
+          if [ -f icon.png ]; then
+            mkdir -p assets
+            cp -f icon.png assets/icon-only.png
+            cp -f icon.png assets/icon-foreground.png
+            cp -f icon.png assets/icon-background.png
+            cp -f icon.png assets/splash.png
+            npm install -D @capacitor/assets
+            npx capacitor-assets generate --android --iconBackgroundColor '#1b365d' --splashBackgroundColor '#1b365d'
+            npx cap sync android
+            echo "Custom app icon applied successfully!"
+          else
+            echo "No icon.png found in repo root — using default icon."
+          fi
+
       - name: Set Auto-Incrementing Version Code
         run: |
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/g" android/app/build.gradle
