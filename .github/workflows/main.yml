@@ -75,26 +75,42 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Apply Custom App Icon (Force Overwrite All Android Sizes)
+      - name: Apply Custom App Icon (Auto-Detect or Auto-Generate)
         run: |
-          ICON_FILE=$(find . -maxdepth 2 -type f \( -iname "icon.png" -o -iname "icon.jpg" -o -iname "icon.jpeg" -o -iname "logo.png" -o -iname "logo.jpg" \) ! -path "./node_modules/*" ! -path "./android/*" | head -n 1 || true)
-          if [ -z "$ICON_FILE" ]; then
-            echo "::error::No icon.png or logo.png found in repo root! Upload your logo as icon.png first."
-            exit 1
-          fi
-          echo "Using custom icon file: $ICON_FILE"
+          ICON_FILE=$(find . -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) | head -n 1 || true)
           pip install --quiet pillow
           python3 - "$ICON_FILE" << 'PYEOF'
-          import os, sys, shutil
-          from PIL import Image
+          import os, sys, math, shutil
+          from PIL import Image, ImageDraw
 
-          src = sys.argv[1]
-          img = Image.open(src).convert("RGBA")
+          src = sys.argv[1].strip() if len(sys.argv) > 1 else ""
 
-          # Center-crop to square if not already square
-          w, h = img.size
-          side = min(w, h)
-          img = img.crop(((w - side)//2, (h - side)//2, (w + side)//2, (h + side)//2))
+          if src and os.path.isfile(src):
+              print(f"Using uploaded image as app icon: {src}")
+              img = Image.open(src).convert("RGBA")
+              w, h = img.size
+              side = min(w, h)
+              img = img.crop(((w - side)//2, (h - side)//2, (w + side)//2, (h + side)//2))
+          else:
+              print("No image in repo root — generating custom Utility PM icon automatically...")
+              size = 512
+              img = Image.new("RGBA", (size, size), (15, 36, 71, 255))
+              draw = ImageDraw.Draw(img)
+              cx, cy = 240, 245
+              # Draw white mechanical gear
+              outer_r, inner_r, teeth = 155, 125, 10
+              pts = []
+              for i in range(teeth * 4):
+                  ang = (2 * math.pi * i) / (teeth * 4)
+                  r = outer_r if (i % 4 in (0, 1)) else inner_r
+                  pts.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
+              draw.polygon(pts, fill=(255, 255, 255, 255))
+              draw.ellipse((cx - 88, cy - 88, cx + 88, cy + 88), fill=(15, 36, 71, 255))
+              # Draw silver center hub
+              draw.ellipse((cx - 42, cy - 42, cx + 42, cy + 42), fill=(203, 213, 225, 255))
+              draw.ellipse((cx - 18, cy - 18, cx + 18, cy + 18), fill=(15, 36, 71, 255))
+              # Draw emerald green checkmark badge
+              draw.line([(235, 315), (295, 375), (415, 240)], fill=(16, 185, 129, 255), width=42, joint="curve")
 
           res_dir = "android/app/src/main/res"
           anydpi = os.path.join(res_dir, "mipmap-anydpi-v26")
