@@ -8,5 +8,15 @@
     "closed_date": "2026-12-07",
     "closed_time": "08:39 pm",
     "remarks": "Tree and plant need to cut"
+  },
+  {
+    "closure_id": "CLS_20261207204513",
+    "machine_name": "EOT-16 (LAM4)",
+    "machine_id": "UK/PPL/UTI/EOT - 16",
+    "sched_date": "2026-12-01",
+    "closed_by": "PAWAN JOSHI",
+    "closed_date": "2026-12-07",
+    "closed_time": "08:45 pm",
+    "remarks": "DSL Need to repair from half of lam 4 to lam 2"
   }
 ]
