@@ -1,4 +1,4 @@
-name: Build Utility PM Android APK
+name: Build Utility PM Mobile APK
 
 on:
   push:
@@ -10,44 +10,78 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '20'
 
-      - name: Setup Java 21
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
 
-      - name: Prepare web assets in www/
+      - name: Prepare Web Assets (www)
         run: |
           mkdir -p www
-          ZIP_FILE=$(ls -t *.zip 2>/dev/null | head -n 1)
-          if [ -n "$ZIP_FILE" ]; then
-            echo "Extracting $ZIP_FILE into www/"
-            unzip -o "$ZIP_FILE" -d www
+          LATEST_ZIP=$(ls -t PM_Mobile_GitHub_App*.zip 2>/dev/null | head -n 1 || true)
+          if [ -n "$LATEST_ZIP" ]; then
+            echo "Extracting $LATEST_ZIP into www/"
+            unzip -o "$LATEST_ZIP" -d www/
           else
-            cp index.html data.json manifest.json www/
+            echo "No zip found in root — copying web files directly into www/"
+            cp -f index.html www/
+            [ -f data.json ] && cp -f data.json www/
+            [ -f schedule_live.json ] && cp -f schedule_live.json www/
+            [ -f manifest.json ] && cp -f manifest.json www/
           fi
 
-      - name: Initialize Capacitor & Build Debug APK
+      - name: Inject Inbuilt GitHub Sync Token
+        env:
+          GH_SYNC_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = "www/index.html";
+            let html = fs.readFileSync(path, "utf8");
+            const tok = (process.env.GH_SYNC_TOKEN || "").trim();
+            if (tok) {
+              html = html.split("__INJECT_GH_TOKEN__").join(tok);
+              console.log("GitHub Sync Token injected into www/index.html");
+            } else {
+              console.log("WARNING: GH_SYNC_TOKEN secret is empty — token not injected");
+            }
+            fs.writeFileSync(path, html, "utf8");
+          '
+
+      - name: Initialize Capacitor & Android Platform
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Utility PM Mobile" "com.utility.pmmobile" --web-dir=www
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.pioneer.utilitypm",
+            "appName": "Utility PM Mobile",
+            "webDir": "www",
+            "bundledWebRuntime": false,
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
           npx cap add android
           npx cap sync android
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
 
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Utility-PM-Mobile-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Set Auto-Incrementing Version Code
+        run: |
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/g" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"6.4.${{ github.run_number }}\"/g" android/app/build.gradle
+
+      - name: Build APK (Signed Release if Keystore Secret Exists, Else Debug)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS:
