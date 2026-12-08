@@ -3147,13 +3147,15 @@
     "done_time": "10:11 am",
     "tech_name": "PAWAN",
     "freq": "1 Months",
-    "link_to_main_machine": "YES",
+    "link_to_main_machine": "NO",
     "spare_1": "Nil",
     "spare_1_cell": "C20",
     "spare_2": "Nil",
     "spare_2_cell": "D20",
-    "spares": "Nil",
+    "spares": "",
     "remarks": "Checked and found working satisfactorily",
+    "admin_edited_by": "PAWAN",
+    "admin_edited_at": "2026-12-08 17:39:10",
     "entries": [
       {
         "row": 6,
@@ -3165,7 +3167,7 @@
         "row": 7,
         "sn": "2",
         "activity": "Observe unusual noise and vibration in and around area of cooling tower .\nकूलिंग टावर के क्षेत्र में और उसके आसपास असामान्य शोर और कंपन का निरीक्षण करें।",
-        "result": "Overall area cleaned properly"
+        "result": "No abnormal sound and noise"
       },
       {
         "row": 8,
@@ -3195,13 +3197,13 @@
         "row": 12,
         "sn": "7",
         "activity": "Check all elcetrical connection of pump motor and check amps.\nपंप मोटर के सभी इलेक्ट्रिकल कनेक्शन चेक करें और एम्प्स की जांच करें।",
-        "result": "Checked running condition, no abnormal noise found"
+        "result": "Pump running ok 26 amps taking during running"
       },
       {
         "row": 13,
         "sn": "8",
         "activity": "Check water flow valves are  thortalled uniformally.\nजांच लें कि पानी के प्रवाह वाले वाल्व एक समान रूप से नियंत्रित (throttled) किए गए हैं।",
-        "result": "No leakage found from any joint"
+        "result": "Return valve throttle ok"
       },
       {
         "row": 14,
@@ -3213,25 +3215,25 @@
         "row": 15,
         "sn": "10",
         "activity": "Inspact cooling tower spray nozzels condition ,clean if found chocked.\nकूलिंग टॉवर स्प्रे नोज़ल की स्थिति की जाँच करें; यदि वे बंद (choked) पाए जाएँ, तो उन्हें साफ़ करें।",
-        "result": "Dust and dirt removed, cleaned well"
+        "result": "Nozzel cleaned"
       },
       {
         "row": 16,
         "sn": "11",
         "activity": "Check cooling tower sump tank condition,clean if required.\nकूलिंग टॉवर के सम्प टैंक की स्थिति की जाँच करें, ज़रूरत पड़ने पर उसे साफ़ करें।",
-        "result": "Dust and dirt removed, cleaned well"
+        "result": "Sump cleand in shutdown"
       },
       {
         "row": 17,
         "sn": "12",
         "activity": "Check flange joint and  gland packing leakage fo pumps and rectify.\nपंपों के फ्लैंज जॉइंट और ग्लैंड पैकिंग में लीकेज की जांच करें और उसे ठीक करें।",
-        "result": "All pipe joints and valves checked, no leakage observed"
+        "result": "Motor pump gland filles and alignment checked"
       },
       {
         "row": 18,
         "sn": "13",
         "activity": "Clean all suction line strainer.\nसक्शन लाइन के सभी स्ट्रेनर साफ कर दीजिए।",
-        "result": "Dust and dirt removed, cleaned well"
+        "result": "Strainer cleanes"
       }
     ]
   },
