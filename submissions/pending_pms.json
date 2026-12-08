@@ -5796,49 +5796,51 @@
     "done_time": "10:11 am",
     "tech_name": "PAWAN",
     "freq": "1 Months",
-    "link_to_main_machine": "YES",
+    "link_to_main_machine": "NO",
     "spare_1": "Nil",
     "spare_1_cell": "C20",
     "spare_2": "Nil",
     "spare_2_cell": "D20",
-    "spares": "Nil",
+    "spares": "",
     "remarks": "Checked and found working satisfactorily",
+    "admin_edited_by": "PAWAN",
+    "admin_edited_at": "2026-12-08 18:13:06",
     "entries": [
       {
         "row": 6,
         "sn": "1",
         "activity": "Check and write chiller LWT and EWT and delta T . \nचिलर के LWT, EWT और डेल्टा T की जाँच करें और लिखें।",
-        "result": "Physical check done and found OK"
+        "result": "Delta t 9 degree"
       },
       {
         "row": 7,
         "sn": "2",
         "activity": "Check if any alarm showing on chiller display.\nकृपया सुनिश्चित करें कि चिलर के डिस्प्ले पर कोई अलार्म तो नहीं है।",
-        "result": "Checked thoroughly, working fine"
+        "result": "No alarms"
       },
       {
         "row": 8,
         "sn": "3",
         "activity": "Check chiller primary pump working properly.\nचिलर के प्राइमरी और सेकेंडरी पंप के सुचारू रूप से काम करने की जाँच करें।",
-        "result": "Vibration and sound checked, running smoothly"
+        "result": "Both pumps working fine"
       },
       {
         "row": 9,
         "sn": "4",
         "activity": "Clean chiller primary and secondary pump strainer.\nचिलर के प्राइमरी और सेकेंडरी पंप स्ट्रेनर को साफ करें।",
-        "result": "Properly cleaned and reinstalled OK"
+        "result": "Properly cleaned and fitted OK"
       },
       {
         "row": 10,
         "sn": "5",
         "activity": "Check chiller gland packing leakage if found fill gland packing.\nचिलर ग्लैंड पैकिंग में लीकेज की जाँच करें; यदि लीकेज मिले, तो ग्लैंड पैकिंग भरें।",
-        "result": "No leakage found from any joint"
+        "result": "Gland packing done no leakage"
       },
       {
         "row": 11,
         "sn": "6",
         "activity": "Check chiller pressure and temperature gauges are working properly.\nजांच लें कि चिलर के प्रेशर और तापमान गेज ठीक से काम कर रहे हैं या नहीं।",
-        "result": "Brake operation and limit switch tested, working properly"
+        "result": "Pressure guage working fine"
       },
       {
         "row": 12,
@@ -5850,13 +5852,13 @@
         "row": 13,
         "sn": "8",
         "activity": "Check both cooling tower and primary pump line flow switch working properly.\nजांच लें कि कूलिंग टॉवर और प्राइमरी पंप लाइन, दोनों के फ्लो स्विच ठीक से काम कर रहे हैं या नहीं।",
-        "result": "Vibration and sound checked, running smoothly"
+        "result": "Flow switch checked and ok found"
       },
       {
         "row": 14,
         "sn": "9",
         "activity": "Check chiller water tank condition.\nचिलर वॉटर टैंक की स्थिति की जाँच करें।",
-        "result": "Inspected properly, condition found normal"
+        "result": "Chiller tank condition on"
       },
       {
         "row": 15,
@@ -5868,7 +5870,7 @@
         "row": 16,
         "sn": "11",
         "activity": "Check and write compressor load and motor amps .\nकंप्रेसर लोड और मोटर एम्प्स की जाँच करें और उन्हें लिखें।",
-        "result": "Motor and fan operation checked, found normal"
+        "result": "Compressor 22 amps"
       },
       {
         "row": 17,
