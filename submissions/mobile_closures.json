@@ -30,5 +30,106 @@
     "closed_date": "2026-12-08",
     "closed_time": "10:16 pm",
     "remarks": "Closed by Admin via Mobile"
+  },
+  {
+    "closure_id": "CLS_20261208230501",
+    "session_id": "20261208101140",
+    "pm_month": "SEP",
+    "pm_year": "2026",
+    "machine_name": "EOT-13 (LAM 11)",
+    "machine_id": "UK/PPL/UTI/EOT - 13",
+    "sched_date": "2026-09-06",
+    "tech_name": "PAWAN",
+    "closed_by": "PAWAN JOSHI",
+    "closed_date": "2026-12-08",
+    "closed_time": "11:05 pm",
+    "remarks": "Verified & closed by Admin via Mobile",
+    "sheet_remarks": "Checked and found working satisfactorily",
+    "link_to_main_machine": "NO",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "",
+    "edited_entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check operation of all functional mechanisms including operation, brakes and remote control.\nसभी फंक्शनल मैकेनिज्म, उनके काम करने के तरीके, ब्रेक और रिमोट कंट्रोल को चेक करें।",
+        "result": "Wire rope, hook, and latch checked and found OK"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Visually inspect each component of the crane normally used in lifting the load, traveling or lowering the load.\nक्रेन के उन सभी हिस्सों का देखकर निरीक्षण करें, जिनका उपयोग आमतौर पर भार उठाने, आगे बढ़ने या भार नीचे उतारने के लिए किया जाता है।",
+        "result": "Physical check done and found OK"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Inspect link chain for any damage like.\n 1.  Open link 2. Excessive Wear 3. Corrosion  \nलिंक चेन में किसी भी तरह के नुकसान की जांच करें, जैसे:\n1. खुला लिंक 2. अत्यधिक घिसाव 3. जंग",
+        "result": "Wire rope condition ok"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Visually inspect entire crane and body for the sign of damage which might cause serious incident.\nपूरी क्रेन और उसकी बॉडी का देखकर निरीक्षण करें कि कहीं कोई ऐसा नुकसान तो नहीं है, जिससे कोई गंभीर घटना हो सकती है।",
+        "result": "No body damage"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Inspect hook ,lock condition  and pulley condition . Check tightness of all nut bolts and scraw .\nहुक, लॉक और पुली की स्थिति की जाँच करें। सभी नट-बोल्ट और स्क्रू की कसावट भी जाँच लें।",
+        "result": "All nut bolts tight well"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Inspect I beam or  track rail in which crane is traveling .\nउस I-बीम या ट्रैक रेल का निरीक्षण करें जिस पर क्रेन चल रही है।",
+        "result": "I beam condition ok"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Observe any abnormal vibraion and sound coming from crane during running .\nक्रेन के चलने के दौरान कोई असामान्य कंपन या आवाज़ देखी गई।",
+        "result": "Checked running condition, no abnormal noise found"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Check grease and oil level of gearbox and other lubrication required parts .\nगियरबॉक्स और लुब्रिकेशन की आवश्यकता वाले अन्य हिस्सों में ग्रीस और तेल के स्तर की जाँच करें।",
+        "result": "Gearbox and moving parts greasing done"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check braking system and maintain recommended gap in between motor brake disc and stater coil(0.5-0.9mm) .\nब्रेकिंग सिस्टम की जांच करें और मोटर ब्रेक डिस्क और स्टेटर कॉइल के बीच 0.5-0.9 मिमी का अंतर बनाए रखें।",
+        "result": "Gap maintained .8mm"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check electrical panel wiring connection and condition .\nइलेक्ट्रिकल पैनल की वायरिंग के कनेक्शन और स्थिति की जाँच करें।",
+        "result": "Control panel cleaned and terminals tightened well"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check crane wire joint and remote condition that all buttons and  functions are working properly.\nक्रेन के तार के जोड़ और रिमोट की स्थिति की जाँच करें, और सुनिश्चित करें कि सभी बटन और फ़ंक्शन ठीक से काम कर रहे हैं।",
+        "result": "Remote working ok"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check DSL cable supply and condition with including Electrical person.\nकिसी इलेक्ट्रिशियन की मदद से DSL केबल की सप्लाई और उसकी स्थिति की जाँच करें।",
+        "result": "Dsl need improvement"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Perform load test of crane/hoist after maintenance.\nप्रिवेंटिव मेंटेनेंस के बाद क्रेन का लोड टेस्ट करें।",
+        "result": "Done 2 rolls"
+      }
+    ]
   }
 ]
