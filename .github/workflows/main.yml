@@ -1,9 +1,18 @@
 name: Build Utility PM Mobile APK
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
-  workflow_dispatch:
+    paths:
+      - 'PM_Mobile_GitHub_App_*.zip'
+      - 'index.html'
+      - 'manifest.json'
+      - 'icon.*'
+      - '.github/workflows/**'
+
+permissions:
+  contents: write
 
 jobs:
   build-apk:
@@ -26,47 +35,53 @@ jobs:
 
       - name: Prepare Web Assets (www)
         run: |
+          rm -rf www
           mkdir -p www
-          LATEST_ZIP=$(ls -t PM_Mobile_GitHub_App*.zip 2>/dev/null | head -n 1 || true)
+          LATEST_ZIP=$(ls -v PM_Mobile_GitHub_App_*.zip 2>/dev/null | tail -n 1 || true)
           if [ -n "$LATEST_ZIP" ]; then
-            echo "Extracting $LATEST_ZIP into www/"
+            echo "Extracting latest app package: $LATEST_ZIP"
             unzip -o "$LATEST_ZIP" -d www/
           else
-            echo "No zip found in root — copying web files directly into www/"
-            cp -f index.html www/
-            [ -f data.json ] && cp -f data.json www/
-            [ -f schedule_live.json ] && cp -f schedule_live.json www/
-            [ -f manifest.json ] && cp -f manifest.json www/
+            echo "No app zip found; copying web files from repo root"
+            [ -f index.html ] && cp index.html www/
+            [ -f data.json ] && cp data.json www/
+            [ -f schedule_live.json ] && cp schedule_live.json www/
+            [ -f manifest.json ] && cp manifest.json www/
           fi
+          rm -rf www/excel_sync www/submissions
+          test -f www/index.html
+          ls -la www/
 
       - name: Inject Inbuilt GitHub Sync Token
         env:
-          GH_SYNC_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
+          SYNC_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
         run: |
-          node -e '
-            const fs = require("fs");
-            const path = "www/index.html";
-            let html = fs.readFileSync(path, "utf8");
-            const tok = (process.env.GH_SYNC_TOKEN || "").trim();
-            if (tok) {
-              html = html.split("__INJECT_GH_TOKEN__").join(tok);
-              console.log("GitHub Sync Token injected into www/index.html");
-            } else {
-              console.log("WARNING: GH_SYNC_TOKEN secret is empty — token not injected");
-            }
-            fs.writeFileSync(path, html, "utf8");
-          '
+          if [ -n "$SYNC_TOKEN" ]; then
+            python3 - <<'PY'
+          import os, base64
+          tok = os.environ["SYNC_TOKEN"].strip()
+          b64 = base64.b64encode(tok.encode("utf-8")).decode("ascii")
+          with open("www/index.html", "r", encoding="utf-8") as f:
+              html = f.read()
+          if "PASTE_YOUR_TOKEN_HERE" in html:
+              html = html.replace("PASTE_YOUR_TOKEN_HERE", tok)
+          with open("www/index.html", "w", encoding="utf-8") as f:
+              f.write(html)
+          print("Injected secret token into www/index.html")
+          PY
+          else
+            echo "Using inbuilt/Excel-injected token already inside index.html"
+          fi
 
       - name: Initialize Capacitor & Android Platform
         run: |
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          cat << 'EOF' > capacitor.config.json
+          cat <<'EOF' > capacitor.config.json
           {
-            "appId": "com.pioneer.utilitypm",
+            "appId": "com.utility.pmmobile",
             "appName": "Utility PM Mobile",
             "webDir": "www",
-            "bundledWebRuntime": false,
             "server": {
               "androidScheme": "https"
             }
@@ -77,97 +92,79 @@ jobs:
 
       - name: Apply Custom App Icon (Auto-Detect or Auto-Generate)
         run: |
-          ICON_FILE=$(find . -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) | head -n 1 || true)
-          pip install --quiet pillow
-          python3 - "$ICON_FILE" << 'PYEOF'
-          import os, sys, math, shutil
-          from PIL import Image, ImageDraw
+          ICON_SRC=""
+          for f in icon.png logo.png app_icon.png www/icon.png www/logo.png; do
+            if [ -f "$f" ]; then ICON_SRC="$f"; break; fi
+          done
 
-          src = sys.argv[1].strip() if len(sys.argv) > 1 else ""
+          if [ -z "$ICON_SRC" ]; then
+            if command -v convert >/dev/null 2>&1; then
+              convert -size 512x512 xc:'#1b365d' \
+                -fill '#ffffff' -font DejaVu-Sans-Bold -pointsize 210 -gravity center -annotate +0-20 'PM' \
+                -fill '#93c5fd' -pointsize 62 -gravity south -annotate +0+65 'UTILITY' \
+                generated_icon.png
+              ICON_SRC="generated_icon.png"
+            fi
+          fi
 
-          if src and os.path.isfile(src):
-              print(f"Using uploaded image as app icon: {src}")
-              img = Image.open(src).convert("RGBA")
-              w, h = img.size
-              side = min(w, h)
-              img = img.crop(((w - side)//2, (h - side)//2, (w + side)//2, (h + side)//2))
-          else:
-              print("No image in repo root — generating custom Utility PM icon automatically...")
-              size = 512
-              img = Image.new("RGBA", (size, size), (15, 36, 71, 255))
-              draw = ImageDraw.Draw(img)
-              cx, cy = 240, 245
-              # Draw white mechanical gear
-              outer_r, inner_r, teeth = 155, 125, 10
-              pts = []
-              for i in range(teeth * 4):
-                  ang = (2 * math.pi * i) / (teeth * 4)
-                  r = outer_r if (i % 4 in (0, 1)) else inner_r
-                  pts.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
-              draw.polygon(pts, fill=(255, 255, 255, 255))
-              draw.ellipse((cx - 88, cy - 88, cx + 88, cy + 88), fill=(15, 36, 71, 255))
-              # Draw silver center hub
-              draw.ellipse((cx - 42, cy - 42, cx + 42, cy + 42), fill=(203, 213, 225, 255))
-              draw.ellipse((cx - 18, cy - 18, cx + 18, cy + 18), fill=(15, 36, 71, 255))
-              # Draw emerald green checkmark badge
-              draw.line([(235, 315), (295, 375), (415, 240)], fill=(16, 185, 129, 255), width=42, joint="curve")
-
-          res_dir = "android/app/src/main/res"
-          anydpi = os.path.join(res_dir, "mipmap-anydpi-v26")
-          if os.path.isdir(anydpi):
-              shutil.rmtree(anydpi)
-
-          sizes = {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
-          }
-          for folder, px in sizes.items():
-              out_dir = os.path.join(res_dir, folder)
-              os.makedirs(out_dir, exist_ok=True)
-              resized = img.resize((px, px), Image.LANCZOS)
-              for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
-                  resized.save(os.path.join(out_dir, fname), "PNG")
-
-          print("All Android mipmap launcher icons replaced successfully!")
-          PYEOF
+          if [ -n "$ICON_SRC" ] && command -v convert >/dev/null 2>&1; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            declare -A SIZES=( ["mdpi"]=48 ["hdpi"]=72 ["xhdpi"]=96 ["xxhdpi"]=144 ["xxxhdpi"]=192 )
+            for d in "${!SIZES[@]}"; do
+              sz="${SIZES[$d]}"
+              mkdir -p "android/app/src/main/res/mipmap-$d"
+              convert "$ICON_SRC" -resize "${sz}x${sz}!" "android/app/src/main/res/mipmap-$d/ic_launcher.png"
+              convert "$ICON_SRC" -resize "${sz}x${sz}!" "android/app/src/main/res/mipmap-$d/ic_launcher_round.png"
+              convert "$ICON_SRC" -resize "${sz}x${sz}!" "android/app/src/main/res/mipmap-$d/ic_launcher_foreground.png"
+            done
+            echo "Applied icon from $ICON_SRC"
+          else
+            echo "Keeping default Capacitor icon"
+          fi
 
       - name: Set Auto-Incrementing Version Code
         run: |
-          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/g" android/app/build.gradle
-          sed -i "s/versionName \"1.0\"/versionName \"6.4.${{ github.run_number }}\"/g" android/app/build.gradle
+          VER_CODE="${{ github.run_number }}"
+          VER_NAME="7.4.${{ github.run_number }}"
+          sed -i "s/versionCode [0-9]*/versionCode ${VER_CODE}/g" android/app/build.gradle
+          sed -i "s/versionName \".*\"/versionName \"${VER_NAME}\"/g" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
 
       - name: Build APK (Signed Release if Keystore Secret Exists, Else Debug)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASS: ${{ secrets.KEY_PASS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           mkdir -p dist
           cd android
           chmod +x gradlew
-
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "Building signed Release APK (supports seamless updates without uninstalling)..."
-            echo "$KEYSTORE_BASE64" | base64 -d > app/pm-release.jks
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > app/release.keystore
             ./gradlew assembleRelease \
-              -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/android/app/pm-release.jks" \
-              -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
+              -Pandroid.injected.signing.store.file="$(pwd)/app/release.keystore" \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
               -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-              -Pandroid.injected.signing.key.password="$KEY_PASS"
-            cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/dist/Utility-PM-Mobile-v6.4.${{ github.run_number }}.apk"
+              -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+            cp app/build/outputs/apk/release/app-release.apk ../dist/Utility-PM-Mobile.apk
           else
-            echo "No KEYSTORE_BASE64 secret found — building Debug APK..."
             ./gradlew assembleDebug
-            cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/dist/Utility-PM-Mobile-v6.4.${{ github.run_number }}-debug.apk"
+            cp app/build/outputs/apk/debug/app-debug.apk ../dist/Utility-PM-Mobile.apk
           fi
+          ls -lh ../dist/Utility-PM-Mobile.apk
 
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
+      - name: Publish APK to GitHub Releases (No Storage Quota Limit)
+        uses: softprops/action-gh-release@v2
         with:
-          name: Utility-PM-Mobile-APK
-          path: dist/*.apk
-          retention-days: 30
+          tag_name: latest-apk
+          name: Utility PM Mobile APK (v7.4 - Build #${{ github.run_number }})
+          body: |
+            Latest build of Utility PM Mobile APK.
+            - Build: #${{ github.run_number }}
+            - Commit: ${{ github.event.head_commit.message }}
+            Tap **Utility-PM-Mobile.apk** below to download and install/update directly on Android.
+          files: dist/Utility-PM-Mobile.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
