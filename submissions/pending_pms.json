@@ -13814,5 +13814,104 @@
         "result": "Checked and found OK"
       }
     ]
+  },
+  {
+    "session_id": "20261208235024",
+    "pm_month": "SEP",
+    "pm_year": "2026",
+    "machine_name": "TFH - 4",
+    "machine_id": "UK/PPL/UTI/TFH - 4",
+    "sched_date": "2026-09-22",
+    "done_date": "2026-12-08",
+    "done_time": "11:50 pm",
+    "tech_name": "PAWAN",
+    "freq": "2 Months",
+    "link_to_main_machine": "NO",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "",
+    "remarks": "Maintenance cycle finished; unit released for operation",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check thermic oil circulation pump, mechanical seal, bearing temperature, and vibration.",
+        "result": "Supply 252 C, exit 237 C; fluid circulation pump ok and no vibration"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Clean thermic oil pump suction strainer/filter and check differential pressure across strainer.",
+        "result": "Strainer cleaned"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check expansion tank and deaerator tank oil level, vent line, and nitrogen/blanketing line.",
+        "result": "Expansion sight-glass half-full 60cm"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Inspect thermic oil inlet/outlet temperature (Delta-T), flow meter, and pressure gauges.",
+        "result": "Thermal head 252 C; differential 19C across loop"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check all thermic oil header valves, gland packings, and flange joints for zero leakage.",
+        "result": "Checked all valves no leakage found"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Inspect furnace chamber, refractory lining, fire bricks, and grate bars for cracks or wear.",
+        "result": "Furnace condition ok nozzel checked and cleaned"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check husk feeding system, rotary airlock/screw feeder, hopper, and conveyor belt condition.",
+        "result": "Checked and repaired bucket"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Inspect FD fan and ID fan bearings, greasing, V-belt tension, alignment, and abnormal noise.",
+        "result": "Done moving parts greasing no abnormal sound from system"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Clean cyclone separator, multi-cyclone/bag filter, ash discharge valve, and flue gas ducting.",
+        "result": "All checkes found ok"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Test all safety interlocks (low oil flow, high oil temp, high stack temp, emergency stop).",
+        "result": "All safety tested working ok"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Inspect control panel, VFDs, PID temperature controllers, cables, and tighten all terminals.",
+        "result": "Instruments checkes all are working"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check heater body insulation, cladding, earthing strip continuity, and safety guards.",
+        "result": "Insulation found ok"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Clean TFH floor, remove spilled husk/ash near furnace, and verify fire extinguisher readiness.",
+        "result": "Done removed husk around area and fire extinguisher chexkes"
+      }
+    ]
   }
 ]
