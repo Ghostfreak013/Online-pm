@@ -541,5 +541,17 @@
     "closed_date": "2026-12-08",
     "closed_time": "11:53 pm",
     "remarks": "Checked and found OK"
+  },
+  {
+    "closure_id": "CLS_20261208235347",
+    "pm_month": "SEP",
+    "pm_year": "2026",
+    "machine_name": "CHILLER - 15 BS6 CAL 5",
+    "machine_id": "UK/PPL/UTI/CH -15- BS6",
+    "sched_date": "2026-09-12",
+    "closed_by": "PAWAN",
+    "closed_date": "2026-12-08",
+    "closed_time": "11:53 pm",
+    "remarks": "Checked and found OK"
   }
 ]
