@@ -18,5 +18,17 @@
     "closed_date": "2026-12-07",
     "closed_time": "08:45 pm",
     "remarks": "DSL Need to repair from half of lam 4 to lam 2"
+  },
+  {
+    "closure_id": "CLS_20261208221635",
+    "pm_month": "AUG",
+    "pm_year": "2026",
+    "machine_name": "EOT-17 (LAM 5)",
+    "machine_id": "UK/PPL/UTI/EOT - 17",
+    "sched_date": "2026-08-04",
+    "closed_by": "PAWAN JOSHI",
+    "closed_date": "2026-12-08",
+    "closed_time": "10:16 pm",
+    "remarks": "Closed by Admin via Mobile"
   }
 ]
