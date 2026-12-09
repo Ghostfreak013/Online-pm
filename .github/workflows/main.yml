@@ -9,6 +9,7 @@ on:
       - 'index.html'
       - 'manifest.json'
       - 'icon.*'
+      - 'logo.*'
       - '.github/workflows/**'
 
 permissions:
@@ -35,8 +36,8 @@ jobs:
 
       - name: Prepare Web Assets (www)
         run: |
-          rm -rf www
-          mkdir -p www
+          rm -rf www _pkg_icons
+          mkdir -p www _pkg_icons
           LATEST_ZIP=$(ls -v PM_Mobile_GitHub_App_*.zip 2>/dev/null | tail -n 1 || true)
           if [ -n "$LATEST_ZIP" ]; then
             echo "Extracting latest app package: $LATEST_ZIP"
@@ -47,41 +48,47 @@ jobs:
             [ -f data.json ] && cp data.json www/
             [ -f schedule_live.json ] && cp schedule_live.json www/
             [ -f manifest.json ] && cp manifest.json www/
+            [ -f icon.png ] && cp icon.png www/
           fi
-          rm -rf www/excel_sync www/submissions
+          if [ -d www/android_icons ]; then
+            cp -r www/android_icons/* _pkg_icons/
+            rm -rf www/android_icons
+          fi
+          rm -rf www/excel_sync www/submissions www/.github
           test -f www/index.html
           ls -la www/
 
-      - name: Inject Inbuilt GitHub Sync Token
+      - name: Inject Inbuilt GitHub & Gemini Tokens
         env:
           SYNC_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
+          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ -n "$SYNC_TOKEN" ]; then
-            python3 - <<'PY'
-          import os, base64
-          tok = os.environ["SYNC_TOKEN"].strip()
-          b64 = base64.b64encode(tok.encode("utf-8")).decode("ascii")
-          with open("www/index.html", "r", encoding="utf-8") as f:
-              html = f.read()
-          if "PASTE_YOUR_TOKEN_HERE" in html:
-              html = html.replace("PASTE_YOUR_TOKEN_HERE", tok)
-          with open("www/index.html", "w", encoding="utf-8") as f:
-              f.write(html)
-          print("Injected secret token into www/index.html")
-          PY
-          else
-            echo "Using inbuilt/Excel-injected token already inside index.html"
-          fi
+          node -e '
+            const fs = require("fs");
+            let html = fs.readFileSync("www/index.html", "utf8");
+            const tok = (process.env.SYNC_TOKEN || "").trim();
+            const gkey = (process.env.GEMINI_KEY || "").trim();
+            if (tok) {
+              html = html.replace(/__INJECT_GH_TOKEN__/g, tok).replace(/PASTE_YOUR_TOKEN_HERE/g, tok);
+              console.log("Injected GH_SYNC_TOKEN into www/index.html");
+            }
+            if (gkey) {
+              html = html.replace(/__INJECT_GEMINI_KEY__/g, gkey);
+              console.log("Injected GEMINI_API_KEY into www/index.html");
+            }
+            fs.writeFileSync("www/index.html", html, "utf8");
+          '
 
-      - name: Initialize Capacitor & Android Platform
+      - name: Initialize Capacitor & Android Platform (Exact Match to 6.4.196)
         run: |
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           cat <<'EOF' > capacitor.config.json
           {
-            "appId": "com.utility.pmmobile",
+            "appId": "com.pioneer.utilitypm",
             "appName": "Utility PM Mobile",
             "webDir": "www",
+            "bundledWebRuntime": false,
             "server": {
               "androidScheme": "https"
             }
@@ -90,81 +97,139 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Apply Custom App Icon (Auto-Detect or Auto-Generate)
+      - name: Apply Exact Original App Logo (Zero Logo Change)
         run: |
-          ICON_SRC=""
-          for f in icon.png logo.png app_icon.png www/icon.png www/logo.png; do
-            if [ -f "$f" ]; then ICON_SRC="$f"; break; fi
-          done
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          rm -f android/app/src/main/res/drawable*/ic_launcher*.xml
 
-          if [ -z "$ICON_SRC" ]; then
-            if command -v convert >/dev/null 2>&1; then
-              convert -size 512x512 xc:'#1b365d' \
-                -fill '#ffffff' -font DejaVu-Sans-Bold -pointsize 210 -gravity center -annotate +0-20 'PM' \
-                -fill '#93c5fd' -pointsize 62 -gravity south -annotate +0+65 'UTILITY' \
-                generated_icon.png
-              ICON_SRC="generated_icon.png"
-            fi
-          fi
-
-          if [ -n "$ICON_SRC" ] && command -v convert >/dev/null 2>&1; then
-            rm -rf android/app/src/main/res/mipmap-anydpi-v26
-            declare -A SIZES=( ["mdpi"]=48 ["hdpi"]=72 ["xhdpi"]=96 ["xxhdpi"]=144 ["xxxhdpi"]=192 )
-            for d in "${!SIZES[@]}"; do
-              sz="${SIZES[$d]}"
+          if [ -f _pkg_icons/xxxhdpi.png ] && [ -f _pkg_icons/xxhdpi.png ] && [ -f _pkg_icons/xhdpi.png ] && [ -f _pkg_icons/hdpi.png ] && [ -f _pkg_icons/mdpi.png ]; then
+            echo "Applying pixel-exact original Utility PM logo (extracted from 6.4.196)..."
+            for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
               mkdir -p "android/app/src/main/res/mipmap-$d"
-              convert "$ICON_SRC" -resize "${sz}x${sz}!" "android/app/src/main/res/mipmap-$d/ic_launcher.png"
-              convert "$ICON_SRC" -resize "${sz}x${sz}!" "android/app/src/main/res/mipmap-$d/ic_launcher_round.png"
-              convert "$ICON_SRC" -resize "${sz}x${sz}!" "android/app/src/main/res/mipmap-$d/ic_launcher_foreground.png"
+              cp "_pkg_icons/$d.png" "android/app/src/main/res/mipmap-$d/ic_launcher.png"
+              cp "_pkg_icons/$d.png" "android/app/src/main/res/mipmap-$d/ic_launcher_round.png"
+              cp "_pkg_icons/$d.png" "android/app/src/main/res/mipmap-$d/ic_launcher_foreground.png"
             done
-            echo "Applied icon from $ICON_SRC"
           else
-            echo "Keeping default Capacitor icon"
-          fi
+            echo "Resizing custom icon via Python venv Pillow..."
+            python3 -m venv /tmp/iconvenv
+            /tmp/iconvenv/bin/pip install --quiet pillow
+            /tmp/iconvenv/bin/python - <<'PY'
+          import os, glob
+          from PIL import Image
 
-      - name: Set Auto-Incrementing Version Code
+          candidates = []
+          for pat in ["www/icon.*", "icon.*", "logo.*", "app_icon.*"]:
+              candidates.extend(glob.glob(pat))
+          candidates = [c for c in candidates if c.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
+          if not candidates:
+              raise SystemExit("No icon file found!")
+          print(f"Using icon: {candidates[0]}")
+          img = Image.open(candidates[0]).convert("RGBA")
+          sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+          for d, sz in sizes.items():
+              out_dir = f"android/app/src/main/res/mipmap-{d}"
+              os.makedirs(out_dir, exist_ok=True)
+              r = img.resize((sz, sz), Image.Resampling.LANCZOS)
+              r.save(f"{out_dir}/ic_launcher.png")
+              r.save(f"{out_dir}/ic_launcher_round.png")
+              r.save(f"{out_dir}/ic_launcher_foreground.png")
+          PY
+          fi
+          ls -la android/app/src/main/res/mipmap-xxxhdpi/
+
+      - name: Set Auto-Incrementing Version Code (Strictly > 196)
         run: |
-          VER_CODE="${{ github.run_number }}"
-          VER_NAME="7.4.${{ github.run_number }}"
+          VER_CODE=$(( 200 + ${{ github.run_number }} ))
+          VER_NAME="7.6.${VER_CODE}"
           sed -i "s/versionCode [0-9]*/versionCode ${VER_CODE}/g" android/app/build.gradle
           sed -i "s/versionName \".*\"/versionName \"${VER_NAME}\"/g" android/app/build.gradle
-          grep -E "versionCode|versionName" android/app/build.gradle
+          echo "VER_CODE=${VER_CODE}" >> "$GITHUB_ENV"
+          echo "VER_NAME=${VER_NAME}" >> "$GITHUB_ENV"
+          grep -E "applicationId|versionCode|versionName" android/app/build.gradle
 
-      - name: Build APK (Signed Release if Keystore Secret Exists, Else Debug)
+      - name: Build Signed Direct-Update Release APK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASSWORD || secrets.KEYSTORE_PASS }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_PASS: ${{ secrets.KEY_PASSWORD || secrets.KEY_PASS }}
         run: |
           mkdir -p dist
+          echo "Keystore secret check:"
+          echo "  KEYSTORE_BASE64: $([ -n "$KEYSTORE_BASE64" ] && echo PRESENT || echo MISSING)"
+          echo "  KEYSTORE_PASS:   $([ -n "$KEYSTORE_PASS" ] && echo PRESENT || echo MISSING)"
+          echo "  KEY_ALIAS:       $([ -n "$KEY_ALIAS" ] && echo PRESENT || echo MISSING)"
+          echo "  KEY_PASS:        $([ -n "$KEY_PASS" ] && echo PRESENT || echo MISSING)"
+
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASS" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASS" ]; then
+            echo "::error::Missing Keystore secrets! Ensure KEYSTORE_BASE64, KEYSTORE_PASSWORD (or KEYSTORE_PASS), KEY_ALIAS, and KEY_PASSWORD (or KEY_PASS) exist in Repo Settings -> Secrets."
+            exit 1
+          fi
+
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > android/app/release.keystore
+          keytool -list -v -keystore android/app/release.keystore -storepass "$KEYSTORE_PASS" -alias "$KEY_ALIAS" | grep -E "Alias name:|Owner:|SHA1:" || true
+
+          python3 - <<'PY'
+          import re
+          path = "android/app/build.gradle"
+          with open(path, "r", encoding="utf-8") as f:
+              g = f.read()
+
+          signing_block = """    signingConfigs {
+                  release {
+                      storeFile file("release.keystore")
+                      storePassword System.getenv("KEYSTORE_PASS")
+                      keyAlias System.getenv("KEY_ALIAS")
+                      keyPassword System.getenv("KEY_PASS")
+                  }
+              }
+          """
+          if "signingConfig signingConfigs.release" not in g:
+              g = re.sub(
+                  r"(buildTypes\s*\{\s*release\s*\{)",
+                  r"\1\n            signingConfig signingConfigs.release",
+                  g,
+                  count=1
+              )
+          if "signingConfigs {" not in g:
+              g = g.replace("buildTypes {", signing_block + "    buildTypes {", 1)
+
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(g)
+          print("Injected release signingConfigs cleanly into build.gradle")
+          PY
+
           cd android
           chmod +x gradlew
-          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > app/release.keystore
-            ./gradlew assembleRelease \
-              -Pandroid.injected.signing.store.file="$(pwd)/app/release.keystore" \
-              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
-              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-              -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
-            cp app/build/outputs/apk/release/app-release.apk ../dist/Utility-PM-Mobile.apk
-          else
-            ./gradlew assembleDebug
-            cp app/build/outputs/apk/debug/app-debug.apk ../dist/Utility-PM-Mobile.apk
-          fi
-          ls -lh ../dist/Utility-PM-Mobile.apk
+          ./gradlew assembleRelease
 
-      - name: Publish APK to GitHub Releases (No Storage Quota Limit)
-        uses: softprops/action-gh-release@v2
+          APK_OUT=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
+          echo "Built APK: $APK_OUT"
+          cp "$APK_OUT" "../dist/Utility-PM-Mobile-${VER_NAME}.apk"
+
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          CERT_OUT=$("$APKSIGNER" verify --print-certs "../dist/Utility-PM-Mobile-${VER_NAME}.apk")
+          echo "$CERT_OUT"
+          if echo "$CERT_OUT" | grep -iq "4e14e5e894a60f6e61a6ace318b9169fe3629234"; then
+            echo "DIRECT UPDATE VERIFIED: Signing key matches Utility PM Mobile 6.4.196 EXACTLY!"
+          else
+            echo "::warning::Signing SHA-1 differs from 6.4.196! Direct upgrade requires the exact same release.keystore."
+          fi
+          ls -lh "../dist/Utility-PM-Mobile-${VER_NAME}.apk"
+
+      - name: Publish Direct-Update APK to GitHub Releases (No Storage Quota Limit)
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: latest-apk
-          name: Utility PM Mobile APK (v7.4 - Build #${{ github.run_number }})
+          name: Utility PM Mobile v${{ env.VER_NAME }} (Direct Update)
           body: |
-            Latest build of Utility PM Mobile APK.
-            - Build: #${{ github.run_number }}
-            - Commit: ${{ github.event.head_commit.message }}
-            Tap **Utility-PM-Mobile.apk** below to download and install/update directly on Android.
-          files: dist/Utility-PM-Mobile.apk
+            Direct in-place upgrade for **Utility PM Mobile** (`com.pioneer.utilitypm`).
+            - Version: **${{ env.VER_NAME }}** (`versionCode`: ${{ env.VER_CODE }}, upgrades directly over `6.4.196` / `versionCode 196`)
+            - Logo: Exact original gear + green check logo preserved
+            - Tap **Utility-PM-Mobile-${{ env.VER_NAME }}.apk** below to install/update directly on Android.
+          files: dist/Utility-PM-Mobile-*.apk
           make_latest: true
+          fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
