@@ -4914,7 +4914,7 @@
   },
   {
     "session_id": "20261208101216",
-    "pm_month": "SEP",
+    "pm_month": "OCT",
     "pm_year": "2026",
     "machine_name": "CHILLER - 19 BS8 LAM 8 & 5",
     "machine_id": "UK/PPL/UTI/CH -19- BS8",
@@ -4923,85 +4923,87 @@
     "done_time": "10:11 am",
     "tech_name": "PAWAN",
     "freq": "1 Months",
-    "link_to_main_machine": "YES",
+    "link_to_main_machine": "NO",
     "spare_1": "Nil",
     "spare_1_cell": "C20",
     "spare_2": "Nil",
     "spare_2_cell": "D20",
-    "spares": "Nil",
+    "spares": "",
     "remarks": "Checked and found working satisfactorily",
+    "admin_edited_by": "PAWAN",
+    "admin_edited_at": "2026-12-09 00:31:38",
     "entries": [
       {
         "row": 6,
         "sn": "1",
         "activity": "Check and write chiller LWT and EWT and delta T . \nचिलर के LWT, EWT और डेल्टा T की जाँच करें और लिखें।",
-        "result": "Inspected properly, condition found normal"
+        "result": "Lwt 18 Ewt 22 delta t 4"
       },
       {
         "row": 7,
         "sn": "2",
         "activity": "Check if any alarm showing on chiller display.\nकृपया सुनिश्चित करें कि चिलर के डिस्प्ले पर कोई अलार्म तो नहीं है।",
-        "result": "Inspected properly, condition found normal"
+        "result": "No alarm showing"
       },
       {
         "row": 8,
         "sn": "3",
         "activity": "Check chiller primary pump working properly.\nचिलर के प्राइमरी और सेकेंडरी पंप के सुचारू रूप से काम करने की जाँच करें।",
-        "result": "Motor and fan operation checked, found normal"
+        "result": "Yes primary pump working properly"
       },
       {
         "row": 9,
         "sn": "4",
         "activity": "Clean chiller primary and secondary pump strainer.\nचिलर के प्राइमरी और सेकेंडरी पंप स्ट्रेनर को साफ करें।",
-        "result": "Properly cleaned and reinstalled OK"
+        "result": "Both line strainer cleaned"
       },
       {
         "row": 10,
         "sn": "5",
         "activity": "Check chiller gland packing leakage if found fill gland packing.\nचिलर ग्लैंड पैकिंग में लीकेज की जाँच करें; यदि लीकेज मिले, तो ग्लैंड पैकिंग भरें।",
-        "result": "Checked flange and seal joints, found dry and OK"
+        "result": "Gland packing done on all pumps"
       },
       {
         "row": 11,
         "sn": "6",
         "activity": "Check chiller pressure and temperature gauges are working properly.\nजांच लें कि चिलर के प्रेशर और तापमान गेज ठीक से काम कर रहे हैं या नहीं।",
-        "result": "Brake operation and limit switch tested, working properly"
+        "result": "Temp gauge and pressure gauge ok"
       },
       {
         "row": 12,
         "sn": "7",
         "activity": "Check insulation on chiller LP and cooling line including evaporator if found tear rectify.\nचिलर LP और कूलिंग लाइन (इवैपोरेटर सहित) के इन्सुलेशन की जाँच करें; यदि कहीं कटा-फटा मिले, तो उसे ठीक करें।",
-        "result": "Inspected properly, condition found normal"
+        "result": "Insation founs ok"
       },
       {
         "row": 13,
         "sn": "8",
         "activity": "Check both cooling tower and primary pump line flow switch working properly.\nजांच लें कि कूलिंग टॉवर और प्राइमरी पंप लाइन, दोनों के फ्लो स्विच ठीक से काम कर रहे हैं या नहीं।",
-        "result": "Checked running condition, no abnormal noise found"
+        "result": "Float switch in line working ok"
       },
       {
         "row": 14,
         "sn": "9",
         "activity": "Check chiller water tank condition.\nचिलर वॉटर टैंक की स्थिति की जाँच करें।",
-        "result": "Inspected properly, condition found normal"
+        "result": "Tank was cleaned earlier"
       },
       {
         "row": 15,
         "sn": "10",
         "activity": "Clean around area unwanted material of chiller.\nचिलर के आस-पास की जगह से अनावश्यक सामग्री हटाकर उसे साफ करें।",
-        "result": "Housekeeping done, area found clean"
+        "result": "Unwanted material cleaned"
       },
       {
         "row": 16,
         "sn": "11",
         "activity": "Check and write compressor load and motor amps .\nकंप्रेसर लोड और मोटर एम्प्स की जाँच करें और उन्हें लिखें।",
-        "result": "Checked running condition, no abnormal noise found"
+        "result": "Load 21 amps"
       },
       {
         "row": 17,
         "sn": "12",
         "activity": "Observe any abnormal vibration coming from compressor or motor. \nकंप्रेसर या मोटरों से आने वाले किसी भी असामान्य कंपन पर ध्यान दें।",
-        "result": "Checked running condition, no abnormal noise found"
+        "result": "Vibration ok"
       }
     ]
   },
