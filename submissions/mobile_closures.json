@@ -553,5 +553,18 @@
     "closed_date": "2026-12-08",
     "closed_time": "11:53 pm",
     "remarks": "Checked and found OK"
+  },
+  {
+    "closure_id": "CLS_20261210054024",
+    "pm_month": "AUG",
+    "pm_year": "2026",
+    "machine_name": "AHU - 3 CAL 4 PANEL RM",
+    "machine_id": "UK/PPL/UTI/AH-3",
+    "sched_date": "2026-08-05",
+    "tech_name": "RAJESH/GANGARAM",
+    "closed_by": "PAWAN",
+    "closed_date": "2026-12-10",
+    "closed_time": "05:40 am",
+    "remarks": "Checked and found OK"
   }
 ]
