@@ -592,5 +592,18 @@
     "closed_date": "2026-12-10",
     "closed_time": "05:40 am",
     "remarks": "Checked and found OK"
+  },
+  {
+    "closure_id": "CLS_20261210054254",
+    "pm_month": "AUG",
+    "pm_year": "2026",
+    "machine_name": "COOLING TOWER - 8  (CAL 5)",
+    "machine_id": "UK/PPL/UTI/CT - 8",
+    "sched_date": "2026-08-16",
+    "tech_name": "MUKESH/GANGARAM",
+    "closed_by": "PAWAN",
+    "closed_date": "2026-12-10",
+    "closed_time": "05:42 am",
+    "remarks": "Checked and found OK"
   }
 ]
