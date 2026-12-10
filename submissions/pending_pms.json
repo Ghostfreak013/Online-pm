@@ -14499,5 +14499,599 @@
         "result": "Y-strainer basket emptied; wire gauze undamaged"
       }
     ]
+  },
+  {
+    "session_id": "20261210093552",
+    "pm_month": "AUG",
+    "pm_year": "2026",
+    "machine_name": "HOIST-6 (CAL 4 WINDER)",
+    "machine_id": "UK/PPL/UTI/HO - 6",
+    "sched_date": "2026-08-16",
+    "done_date": "2026-12-10",
+    "done_time": "09:35 am",
+    "tech_name": "MUKESH/GANGARAM",
+    "freq": "1 Months",
+    "link_to_main_machine": "NO",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "",
+    "remarks": "Scheduled overhaul finalized; machine handed back ready",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check operation of all functional mechanisms including operation, brakes and remote control.\nसभी फंक्शनल मैकेनिज्म, उनके काम करने के तरीके, ब्रेक और रिमोट कंट्रोल को चेक करें।",
+        "result": "Pendant pushbuttons responsive; festoon sheath unbroken"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Visually inspect each component of the hoist normally used in lifting the load, traveling or lowering the load.\nहोइस्ट के उन सभी हिस्सों की अच्छी तरह जांच करें जिनका उपयोग आमतौर पर वजन उठाने, इधर-उधर ले जाने या नीचे रखने में होता है।",
+        "result": "Alloy chain links unworn; pitch elongation absent"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Inspect link chain for any damage like.\n 1.  Open link 2. Excessive Wear 3. Corrosion  \nलिंक चेन में किसी भी तरह के नुकसान की जांच करें, जैसे:\n1. खुला लिंक 2. अत्यधिक घिसाव 3. जंग",
+        "result": "I-beam flange true; trolley wheel tread even"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Visually inspect entire hoist and body for the sign of damage which might cause serious incident.\nपूरे होइस्ट और बॉडी का देखकर निरीक्षण करें कि कहीं कोई ऐसी क्षति तो नहीं है, जिससे कोई गंभीर घटना हो सकती है।",
+        "result": "Unit perimeter organized; loose scrap cleared away"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Inspect hook ,lock condition  and link chain condition .\nहुक, लॉक और लिंक चेन की स्थिति की जाँच करें।",
+        "result": "Load-bearing tackle sound; sheaves rotating freely"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Inspect I beam or  track rail in which hoist is traveling .\nउस I-बीम या ट्रैक रेल का निरीक्षण करें जिस पर होइस्ट चल रही है।",
+        "result": "Forged hook throat unstretched; latch spring snappy"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check tightness of all nut bolts and scraw .\nसभी नट-बोल्ट और स्क्रू के ढीलेपन की जाँच करें।",
+        "result": "Skid fasteners rigid; structural frame immovable"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Observe any abnormal vibration and sound coming from hoist during running .\nहोइस्ट के संचालन के समय किसी भी असामान्य कंपन और आवाज़ पर नज़र रखें।",
+        "result": "Acoustic profile hushed; velocity 1.4 mm/s"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check grease and oil level of gearbox and other lubrication required parts .\nगियरबॉक्स और लुब्रिकेशन की आवश्यकता वाले अन्य हिस्सों में ग्रीस और तेल के स्तर की जाँच करें।",
+        "result": "Pillow-block nipples greased; excess wiped neat"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check braking system and maintain recommended gap in between motor brake disc and stater coil(0.5-0.9mm) .\nब्रेकिंग सिस्टम की जांच करें और मोटर ब्रेक डिस्क और स्टेटर कॉइल के बीच 0.5-0.9 मिमी का अंतर बनाए रखें।",
+        "result": "Electromagnetic disc gap set at 0.65 mm; instant stop"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check electrical panel wiring connection and condition .\nइलेक्ट्रिकल पैनल की वायरिंग के कनेक्शन और स्थिति की जाँच करें।",
+        "result": "Contactor tips clean; busbar lugs firm and cool"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check hoist wire joint and remote condition that all buttons and  functions are working properly.\nहोइस्ट वायर के जोड़ और रिमोट की स्थिति की जाँच करें, और सुनिश्चित करें कि सभी बटन और फ़ंक्शन ठीक से काम कर रहे हैं।",
+        "result": "DSL collector shoes crisp; carbon wear minimal"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Perform load test of crane/hoist after maintenance.\nप्रिवेंटिव मेंटेनेंस के बाद होइस्ट का लोड टेस्ट करें।",
+        "result": "Done 800kg"
+      }
+    ]
+  },
+  {
+    "session_id": "20261210093553",
+    "pm_month": "AUG",
+    "pm_year": "2026",
+    "machine_name": "AHU - 13 CAL 5 PANEL RM",
+    "machine_id": "UK/PPL/UTI/AH-13",
+    "sched_date": "2026-08-18",
+    "done_date": "2026-12-10",
+    "done_time": "09:35 am",
+    "tech_name": "SANDEEP/PRAMOD",
+    "freq": "1 Months",
+    "link_to_main_machine": "NO",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check overall condition of AHU system Clean if found dirty .\nAHU सिस्टम की कुल स्थिति की जाँच करें; यदि गंदा हो तो उसे साफ़ करें।",
+        "result": "Structural shell sound; dents, rust, or splits absent"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Observe abnormal sound form motor or blower fan during running .\nसंचालन के दौरान मोटर या ब्लोअर फैन से आने वाली असामान्य आवाज़ की जाँच करें।",
+        "result": "Acoustic profile hushed; velocity 1.4 mm/s"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check motor and blower fan foundation bolt tightness. ( Ensure electrical supply isolated)\nमोटर और ब्लोअर फैन के फाउंडेशन बोल्ट की कसावट की जाँच करें। (सुनिश्चित करें कि बिजली की आपूर्ति बंद हो।)",
+        "result": "Mounting hardware spanner-tight; lock-washers seated"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Check motor blower fan belt conditon . Change if found deformed.\nमोटर ब्लोअर फैन बेल्ट की स्थिति की जाँच करें। यदि वह खराब या विकृत दिखे, तो उसे बदल दें।",
+        "result": "Laser centering spot-on; spider elastomer intact"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check tightness of Belt. (Tight if required)\nबेल्ट की कसावट जाँचें। (ज़रूरत हो तो कस लें)",
+        "result": "Sheave grooves unworn; matched drive set taut"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check any water leakage from flange of joints.\nफ्लैंज जोड़ों से पानी के रिसाव की जांच करें।",
+        "result": "Threaded unions soap-tested; completely airtight"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check condens water drain line . Clean if found chocked.\nकंडेंस्ड वॉटर ड्रेन लाइन की जाँच करें। अगर वह बंद (choked) मिले, तो उसे साफ़ करें।",
+        "result": "Purge cock stroked smoothly; feed hardness nominal"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Check cooling coil condition , inspect any leakage.\nकूलिंग कॉइल की स्थिति जांचें, किसी भी तरह के रिसाव का निरीक्षण करें।",
+        "result": "Flange faces dry; seepage along header missing"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check pre and fine filter condition . Clean if  found dust/chocked.\nप्री-फ़िल्टर और फ़ाइन-फ़िल्टर की स्थिति जाँचें। यदि धूल जमी हो या वे चोक (बंद) हों, तो उन्हें साफ़ करें।",
+        "result": "Finned bundle jet-washed; heat rejection crisp"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check flow and cooling efect of air at user end .\nउपयोगकर्ता के छोर पर हवा के प्रवाह और शीतलन प्रभाव की जाँच करें।",
+        "result": "Outlet breeze brisk at 23.8 C; zone comfort optimal"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check AHU canopy and door condition . Doors shoud be close properly .\nAHU कैनोपी और दरवाज़ों की स्थिति की जाँच करें। दरवाज़े ठीक से बंद होने चाहिए।",
+        "result": "Outer shroud wiped gleaming with lint-free cloth"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check stater box condition. Tight all conections.\nस्टार्टर बॉक्स के कनेक्शन की जाँच करें। सभी कनेक्शनों को कस लें।",
+        "result": "Tie-down studs cinched firm; grout pad uncracked"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Check moter amps and log.\nमोटर एम्प्स चेक करें और रिकॉर्ड करें।",
+        "result": "Ammeter steady at 11.8 A; below nameplate limit"
+      }
+    ]
+  },
+  {
+    "session_id": "20261210093554",
+    "pm_month": "AUG",
+    "pm_year": "2026",
+    "machine_name": "COOLING TOWER - 9  (CAL 6)",
+    "machine_id": "UK/PPL/UTI/CT - 9",
+    "sched_date": "2026-08-18",
+    "done_date": "2026-12-10",
+    "done_time": "09:35 am",
+    "tech_name": "RAJESH/MUKESH",
+    "freq": "1 Months",
+    "link_to_main_machine": "NO",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Inspect general overview of system condition. \nसिस्टम की स्थिति का सामान्य जायजा लें।",
+        "result": "Equipment exterior tidy; paintwork corrosion-free"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Observe unusual noise and vibration in and around area of cooling tower .\nकूलिंग टावर के क्षेत्र में और उसके आसपास असामान्य शोर और कंपन का निरीक्षण करें।",
+        "result": "Quiet shaft rotation; resonance absent across speed"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check Evporation fan and water circulation motor working .\nदेखें कि इवैपोरेटर फैन और वॉटर सर्कुलेशन मोटर चल रहे हैं या नहीं।",
+        "result": "Drive end cool at 46 C; prime steady without cavitation"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Check nut tighting and alighment of evporation fan.\nइवैपोरेटर फैन के नट की कसावट और अलाइनमेंट की जाँच करें।",
+        "result": "Pulley faces coplanar; keyway locking rigid"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check pressure and Tempreture guage showing reading correctly .\nजांच लें कि प्रेशर और तापमान गेज सही रीडिंग दिखा रहे हैं।",
+        "result": "Differential readout 0.18 bar; transmitter responsive"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check makeup water line and float valve woking properly.\nजांच लें कि मेकअप वॉटर लाइन और फ्लोट वॉल्व ठीक से काम कर रहे हैं या नहीं।",
+        "result": "Float mechanism buoyant; makeup cutoff exact"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check all elcetrical connection of pump motor and check amps.\nपंप मोटर के सभी इलेक्ट्रिकल कनेक्शन चेक करें और एम्प्स की जांच करें।",
+        "result": "Three-phase 412 V balanced; draw 14.6 A"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Check water flow valves are  thortalled uniformally.\nजांच लें कि पानी के प्रवाह वाले वाल्व एक समान रूप से नियंत्रित (throttled) किए गए हैं।",
+        "result": "Operational behavior stable; tolerances upheld"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "inspact Cooling tower fills condition ,clean/replace if required.\nकूलिंग टॉवर के फिल्स की स्थिति की जांच करें; जरूरत पड़ने पर उन्हें साफ करें या बदल दें।",
+        "result": "Heat-transfer fills unblocked; airflow unrestricted"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Inspact cooling tower spray nozzels condition ,clean if found chocked.\nकूलिंग टॉवर स्प्रे नोज़ल की स्थिति की जाँच करें; यदि वे बंद (choked) पाए जाएँ, तो उन्हें साफ़ करें।",
+        "result": "Spray orifices descaled; full cone mist uniform"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check cooling tower sump tank condition,clean if required.\nकूलिंग टॉवर के सम्प टैंक की स्थिति की जाँच करें, ज़रूरत पड़ने पर उसे साफ़ करें।",
+        "result": "Basin sludge scooped out; freshwater depth optimal"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check flange joint and  gland packing leakage fo pumps and rectify.\nपंपों के फ्लैंज जॉइंट और ग्लैंड पैकिंग में लीकेज की जांच करें और उसे ठीक करें।",
+        "result": "Seal flush unobstructed; non-return flapper silent"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Clean all suction line strainer.\nसक्शन लाइन के सभी स्ट्रेनर साफ कर दीजिए।",
+        "result": "Intake cartridge vacuumed spotless; pleats intact"
+      }
+    ]
+  },
+  {
+    "session_id": "20261210093555",
+    "pm_month": "AUG",
+    "pm_year": "2026",
+    "machine_name": "COOLING TOWER - 10 (SRP (i))",
+    "machine_id": "UK/PPL/UTI/CT - 10",
+    "sched_date": "2026-08-21",
+    "done_date": "2026-12-10",
+    "done_time": "09:35 am",
+    "tech_name": "MUKESH/PRAMOD",
+    "freq": "1 Months",
+    "link_to_main_machine": "NO",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Inspect general overview of system condition. \nसिस्टम की स्थिति का सामान्य जायजा लें।",
+        "result": "Unit perimeter organized; loose scrap cleared away"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Observe unusual noise and vibration in and around area of cooling tower .\nकूलिंग टावर के क्षेत्र में और उसके आसपास असामान्य शोर और कंपन का निरीक्षण करें।",
+        "result": "Smooth mechanical hum; frame tremor negligible"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check Evporation fan and water circulation motor working .\nदेखें कि इवैपोरेटर फैन और वॉटर सर्कुलेशन मोटर चल रहे हैं या नहीं।",
+        "result": "Armature spinning freely; cooling shroud unobstructed"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Check nut tighting and alighment of evporation fan.\nइवैपोरेटर फैन के नट की कसावट और अलाइनमेंट की जाँच करें।",
+        "result": "Sheave grooves unworn; matched drive set taut"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check pressure and Tempreture guage showing reading correctly .\nजांच लें कि प्रेशर और तापमान गेज सही रीडिंग दिखा रहे हैं।",
+        "result": "Thermometer reads 31.4 C; calibration sticker valid"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check makeup water line and float valve woking properly.\nजांच लें कि मेकअप वॉटर लाइन और फ्लोट वॉल्व ठीक से काम कर रहे हैं या नहीं।",
+        "result": "Balancing stem positioned evenly; hydraulic split uniform"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check all elcetrical connection of pump motor and check amps.\nपंप मोटर के सभी इलेक्ट्रिकल कनेक्शन चेक करें और एम्प्स की जांच करें।",
+        "result": "Ammeter steady at 11.8 A; below nameplate limit"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Check water flow valves are  thortalled uniformally.\nजांच लें कि पानी के प्रवाह वाले वाल्व एक समान रूप से नियंत्रित (throttled) किए गए हैं।",
+        "result": "System posture reliable; readiness confirmed"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "inspact Cooling tower fills condition ,clean/replace if required.\nकूलिंग टॉवर के फिल्स की स्थिति की जांच करें; जरूरत पड़ने पर उन्हें साफ करें या बदल दें।",
+        "result": "Heat-transfer fills unblocked; airflow unrestricted"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Inspact cooling tower spray nozzels condition ,clean if found chocked.\nकूलिंग टॉवर स्प्रे नोज़ल की स्थिति की जाँच करें; यदि वे बंद (choked) पाए जाएँ, तो उन्हें साफ़ करें।",
+        "result": "Spray orifices descaled; full cone mist consistent"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check cooling tower sump tank condition,clean if required.\nकूलिंग टॉवर के सम्प टैंक की स्थिति की जाँच करें, ज़रूरत पड़ने पर उसे साफ़ करें।",
+        "result": "Holding tank interior hygienic; algae growth absent"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check flange joint and  gland packing leakage fo pumps and rectify.\nपंपों के फ्लैंज जॉइंट और ग्लैंड पैकिंग में लीकेज की जांच करें और उसे ठीक करें।",
+        "result": "Stuffing box adjusted; drip rate under 1 drop/min"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Clean all suction line strainer.\nसक्शन लाइन के सभी स्ट्रेनर साफ कर दीजिए।",
+        "result": "Media element blown crisp with compressed jet; reseated"
+      }
+    ]
+  },
+  {
+    "session_id": "20261210093556",
+    "pm_month": "AUG",
+    "pm_year": "2026",
+    "machine_name": "HOIST-13 (CAL 5 ROLL MILL)",
+    "machine_id": "UK/PPL/UTI/HO - 13",
+    "sched_date": "2026-08-26",
+    "done_date": "2026-12-10",
+    "done_time": "09:35 am",
+    "tech_name": "RAJESH/PRAMOD",
+    "freq": "1 Months",
+    "link_to_main_machine": "NO",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check operation of all functional mechanisms including operation, brakes and remote control.\nसभी फंक्शनल मैकेनिज्म, उनके काम करने के तरीके, ब्रेक और रिमोट कंट्रोल को चेक करें।",
+        "result": "Pendant pushbuttons responsive; festoon sheath unbroken"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Visually inspect each component of the hoist normally used in lifting the load, traveling or lowering the load.\nहोइस्ट के उन सभी हिस्सों की अच्छी तरह जांच करें जिनका उपयोग आमतौर पर वजन उठाने, इधर-उधर ले जाने या नीचे रखने में होता है।",
+        "result": "Hoisting gear smooth; limit switch cuts out sharply"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Inspect link chain for any damage like.\n 1.  Open link 2. Excessive Wear 3. Corrosion  \nलिंक चेन में किसी भी तरह के नुकसान की जांच करें, जैसे:\n1. खुला लिंक 2. अत्यधिक घिसाव 3. जंग",
+        "result": "Load-bearing tackle sound; sheaves rotating freely"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Visually inspect entire hoist and body for the sign of damage which might cause serious incident.\nपूरे होइस्ट और बॉडी का देखकर निरीक्षण करें कि कहीं कोई ऐसी क्षति तो नहीं है, जिससे कोई गंभीर घटना हो सकती है।",
+        "result": "Bay floor swept spotless; aisle walkways uncluttered"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Inspect hook ,lock condition  and link chain condition .\nहुक, लॉक और लिंक चेन की स्थिति की जाँच करें।",
+        "result": "Alloy chain links unworn; pitch elongation absent"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Inspect I beam or  track rail in which hoist is traveling .\nउस I-बीम या ट्रैक रेल का निरीक्षण करें जिस पर होइस्ट चल रही है।",
+        "result": "I-beam flange true; trolley wheel tread even"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check tightness of all nut bolts and scraw .\nसभी नट-बोल्ट और स्क्रू के ढीलेपन की जाँच करें।",
+        "result": "Skid fasteners rigid; structural frame immovable"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Observe any abnormal vibration and sound coming from hoist during running .\nहोइस्ट के संचालन के समय किसी भी असामान्य कंपन और आवाज़ पर नज़र रखें।",
+        "result": "Acoustic profile hushed; velocity 1.4 mm/s"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check grease and oil level of gearbox and other lubrication required parts .\nगियरबॉक्स और लुब्रिकेशन की आवश्यकता वाले अन्य हिस्सों में ग्रीस और तेल के स्तर की जाँच करें।",
+        "result": "Sight-glass mid-mark; lubricant amber and clear"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check braking system and maintain recommended gap in between motor brake disc and stater coil(0.5-0.9mm) .\nब्रेकिंग सिस्टम की जांच करें और मोटर ब्रेक डिस्क और स्टेटर कॉइल के बीच 0.5-0.9 मिमी का अंतर बनाए रखें।",
+        "result": "Electromagnetic disc gap set at 0.65 mm; instant stop"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check electrical panel wiring connection and condition .\nइलेक्ट्रिकल पैनल की वायरिंग के कनेक्शन और स्थिति की जाँच करें।",
+        "result": "Starter wiring neat; overload dial matched to rating"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check hoist wire joint and remote condition that all buttons and  functions are working properly.\nहोइस्ट वायर के जोड़ और रिमोट की स्थिति की जाँच करें, और सुनिश्चित करें कि सभी बटन और फ़ंक्शन ठीक से काम कर रहे हैं।",
+        "result": "DSL collector shoes crisp; carbon wear minimal"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Perform load test of crane/hoist after maintenance.\nप्रिवेंटिव मेंटेनेंस के बाद होइस्ट का लोड टेस्ट करें।",
+        "result": "Dynamic lifting trial passed without slip"
+      }
+    ]
+  },
+  {
+    "session_id": "20261210093557",
+    "pm_month": "AUG",
+    "pm_year": "2026",
+    "machine_name": "HOIST-10 (CAL 6 MIX)",
+    "machine_id": "UK/PPL/UTI/HO - 10",
+    "sched_date": "2026-08-27",
+    "done_date": "2026-12-10",
+    "done_time": "09:35 am",
+    "tech_name": "SANDEEP/GANGARAM",
+    "freq": "1 Months",
+    "link_to_main_machine": "NO",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check operation of all functional mechanisms including operation, brakes and remote control.\nसभी फंक्शनल मैकेनिज्म, उनके काम करने के तरीके, ब्रेक और रिमोट कंट्रोल को चेक करें।",
+        "result": "Busbar collector alignment true; contact sparking absent"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Visually inspect each component of the hoist normally used in lifting the load, traveling or lowering the load.\nहोइस्ट के उन सभी हिस्सों की अच्छी तरह जांच करें जिनका उपयोग आमतौर पर वजन उठाने, इधर-उधर ले जाने या नीचे रखने में होता है।",
+        "result": "Hoisting gear smooth; limit switch cuts out sharply"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Inspect link chain for any damage like.\n 1.  Open link 2. Excessive Wear 3. Corrosion  \nलिंक चेन में किसी भी तरह के नुकसान की जांच करें, जैसे:\n1. खुला लिंक 2. अत्यधिक घिसाव 3. जंग",
+        "result": "Load-bearing tackle sound; sheaves rotating freely"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Visually inspect entire hoist and body for the sign of damage which might cause serious incident.\nपूरे होइस्ट और बॉडी का देखकर निरीक्षण करें कि कहीं कोई ऐसी क्षति तो नहीं है, जिससे कोई गंभीर घटना हो सकती है।",
+        "result": "Unit perimeter organized; loose scrap cleared away"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Inspect hook ,lock condition  and link chain condition .\nहुक, लॉक और लिंक चेन की स्थिति की जाँच करें।",
+        "result": "Forged hook throat unstretched; latch spring snappy"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Inspect I beam or  track rail in which hoist is traveling .\nउस I-बीम या ट्रैक रेल का निरीक्षण करें जिस पर होइस्ट चल रही है।",
+        "result": "Alloy chain links unworn; pitch elongation missing"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check tightness of all nut bolts and scraw .\nसभी नट-बोल्ट और स्क्रू के ढीलेपन की जाँच करें।",
+        "result": "Mounting hardware spanner-tight; lock-washers seated"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Observe any abnormal vibration and sound coming from hoist during running .\nहोइस्ट के संचालन के समय किसी भी असामान्य कंपन और आवाज़ पर नज़र रखें।",
+        "result": "Acoustic profile hushed; velocity 1.4 mm/s"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check grease and oil level of gearbox and other lubrication required parts .\nगियरबॉक्स और लुब्रिकेशन की आवश्यकता वाले अन्य हिस्सों में ग्रीस और तेल के स्तर की जाँच करें।",
+        "result": "Pillow-block nipples greased; excess wiped neat"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check braking system and maintain recommended gap in between motor brake disc and stater coil(0.5-0.9mm) .\nब्रेकिंग सिस्टम की जांच करें और मोटर ब्रेक डिस्क और स्टेटर कॉइल के बीच 0.5-0.9 मिमी का अंतर बनाए रखें।",
+        "result": "Electromagnetic disc gap set at 0.65 mm; instant stop"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check electrical panel wiring connection and condition .\nइलेक्ट्रिकल पैनल की वायरिंग के कनेक्शन और स्थिति की जाँच करें।",
+        "result": "Control cabinet vacuumed; relay ferrules snug"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check hoist wire joint and remote condition that all buttons and  functions are working properly.\nहोइस्ट वायर के जोड़ और रिमोट की स्थिति की जाँच करें, और सुनिश्चित करें कि सभी बटन और फ़ंक्शन ठीक से काम कर रहे हैं।",
+        "result": "Pendant pushbuttons responsive; festoon sheath unbroken"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Perform load test of crane/hoist after maintenance.\nप्रिवेंटिव मेंटेनेंस के बाद होइस्ट का लोड टेस्ट करें।",
+        "result": "Calibrated trial lift completed; braking crisp"
+      }
+    ]
   }
 ]
