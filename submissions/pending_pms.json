@@ -14301,5 +14301,104 @@
         "result": "Ammeter steady at 11.8 A; below nameplate limit"
       }
     ]
+  },
+  {
+    "session_id": "20261210054055",
+    "pm_month": "AUG",
+    "pm_year": "2026",
+    "machine_name": "AHU - 3 CAL 4 PANEL RM",
+    "machine_id": "UK/PPL/UTI/AH-3",
+    "sched_date": "2026-08-05",
+    "done_date": "2026-12-10",
+    "done_time": "05:40 am",
+    "tech_name": "RAJESH/GANGARAM",
+    "freq": "1 Months",
+    "link_to_main_machine": "NO",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check overall condition of AHU system Clean if found dirty .\nAHU सिस्टम की कुल स्थिति की जाँच करें; यदि गंदा हो तो उसे साफ़ करें।",
+        "result": "Structural shell sound; dents, rust, or splits absent"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Observe abnormal sound form motor or blower fan during running .\nसंचालन के दौरान मोटर या ब्लोअर फैन से आने वाली असामान्य आवाज़ की जाँच करें।",
+        "result": "Acoustic profile hushed; velocity 1.4 mm/s"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check motor and blower fan foundation bolt tightness. ( Ensure electrical supply isolated)\nमोटर और ब्लोअर फैन के फाउंडेशन बोल्ट की कसावट की जाँच करें। (सुनिश्चित करें कि बिजली की आपूर्ति बंद हो।)",
+        "result": "Mounting hardware spanner-tight; lock-washers seated"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Check motor blower fan belt conditon . Change if found deformed.\nमोटर ब्लोअर फैन बेल्ट की स्थिति की जाँच करें। यदि वह खराब या विकृत दिखे, तो उसे बदल दें।",
+        "result": "Laser centering spot-on; spider elastomer intact"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check tightness of Belt. (Tight if required)\nबेल्ट की कसावट जाँचें। (ज़रूरत हो तो कस लें)",
+        "result": "Sheave grooves unworn; matched drive set taut"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check any water leakage from flange of joints.\nफ्लैंज जोड़ों से पानी के रिसाव की जांच करें।",
+        "result": "Threaded unions soap-tested; completely airtight"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check condens water drain line . Clean if found chocked.\nकंडेंस्ड वॉटर ड्रेन लाइन की जाँच करें। अगर वह बंद (choked) मिले, तो उसे साफ़ करें।",
+        "result": "Purge cock stroked smoothly; feed hardness nominal"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Check cooling coil condition , inspect any leakage.\nकूलिंग कॉइल की स्थिति जांचें, किसी भी तरह के रिसाव का निरीक्षण करें।",
+        "result": "Flange faces dry; seepage along header missing"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check pre and fine filter condition . Clean if  found dust/chocked.\nप्री-फ़िल्टर और फ़ाइन-फ़िल्टर की स्थिति जाँचें। यदि धूल जमी हो या वे चोक (बंद) हों, तो उन्हें साफ़ करें।",
+        "result": "Finned bundle jet-washed; heat rejection crisp"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check flow and cooling efect of air at user end .\nउपयोगकर्ता के छोर पर हवा के प्रवाह और शीतलन प्रभाव की जाँच करें।",
+        "result": "Outlet breeze brisk at 23.8 C; zone comfort optimal"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check AHU canopy and door condition . Doors shoud be close properly .\nAHU कैनोपी और दरवाज़ों की स्थिति की जाँच करें। दरवाज़े ठीक से बंद होने चाहिए।",
+        "result": "Outer shroud wiped gleaming with lint-free cloth"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check stater box condition. Tight all conections.\nस्टार्टर बॉक्स के कनेक्शन की जाँच करें। सभी कनेक्शनों को कस लें।",
+        "result": "Tie-down studs cinched firm; grout pad uncracked"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Check moter amps and log.\nमोटर एम्प्स चेक करें और रिकॉर्ड करें।",
+        "result": "Ammeter steady at 11.8 A; below nameplate limit"
+      }
+    ]
   }
 ]
