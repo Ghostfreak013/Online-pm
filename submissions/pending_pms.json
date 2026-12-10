@@ -14400,5 +14400,104 @@
         "result": "Ammeter steady at 11.8 A; below nameplate limit"
       }
     ]
+  },
+  {
+    "session_id": "20261210054254",
+    "pm_month": "AUG",
+    "pm_year": "2026",
+    "machine_name": "COOLING TOWER - 8  (CAL 5)",
+    "machine_id": "UK/PPL/UTI/CT - 8",
+    "sched_date": "2026-08-16",
+    "done_date": "2026-12-10",
+    "done_time": "05:42 am",
+    "tech_name": "MUKESH/GANGARAM",
+    "freq": "1 Months",
+    "link_to_main_machine": "NO",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Inspect general overview of system condition. \nसिस्टम की स्थिति का सामान्य जायजा लें।",
+        "result": "Unit perimeter organized; loose scrap cleared away"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Observe unusual noise and vibration in and around area of cooling tower .\nकूलिंग टावर के क्षेत्र में और उसके आसपास असामान्य शोर और कंपन का निरीक्षण करें।",
+        "result": "Rotor spin silent; bearing hum or knock absent"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check Evporation fan and water circulation motor working .\nदेखें कि इवैपोरेटर फैन और वॉटर सर्कुलेशन मोटर चल रहे हैं या नहीं।",
+        "result": "Casing cool to touch; continuous output steady"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Check nut tighting and alighment of evporation fan.\nइवैपोरेटर फैन के नट की कसावट और अलाइनमेंट की जाँच करें।",
+        "result": "Sheave grooves unworn; matched drive set taut"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check pressure and Tempreture guage showing reading correctly .\nजांच लें कि प्रेशर और तापमान गेज सही रीडिंग दिखा रहे हैं।",
+        "result": "Thermometer reads 31.4 C; calibration sticker valid"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check makeup water line and float valve woking properly.\nजांच लें कि मेकअप वॉटर लाइन और फ्लोट वॉल्व ठीक से काम कर रहे हैं या नहीं।",
+        "result": "Actuator stroked smoothly across full span; seat positive"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check all elcetrical connection of pump motor and check amps.\nपंप मोटर के सभी इलेक्ट्रिकल कनेक्शन चेक करें और एम्प्स की जांच करें।",
+        "result": "Load draw 24.4 A, unload 9.1 A; supply 415 V"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Check water flow valves are  thortalled uniformally.\nजांच लें कि पानी के प्रवाह वाले वाल्व एक समान रूप से नियंत्रित (throttled) किए गए हैं।",
+        "result": "Hardware responsive; defects unnoticed"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "inspact Cooling tower fills condition ,clean/replace if required.\nकूलिंग टॉवर के फिल्स की स्थिति की जांच करें; जरूरत पड़ने पर उन्हें साफ करें या बदल दें।",
+        "result": "Cellulose pads rinsed thoroughly; wet media porous"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Inspact cooling tower spray nozzels condition ,clean if found chocked.\nकूलिंग टॉवर स्प्रे नोज़ल की स्थिति की जाँच करें; यदि वे बंद (choked) पाए जाएँ, तो उन्हें साफ़ करें।",
+        "result": "Header jets flushed open; distribution pattern even"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check cooling tower sump tank condition,clean if required.\nकूलिंग टॉवर के सम्प टैंक की स्थिति की जाँच करें, ज़रूरत पड़ने पर उसे साफ़ करें।",
+        "result": "Basin sludge scooped out; freshwater depth optimal"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check flange joint and  gland packing leakage fo pumps and rectify.\nपंपों के फ्लैंज जॉइंट और ग्लैंड पैकिंग में लीकेज की जांच करें और उसे ठीक करें।",
+        "result": "Stuffing box adjusted; drip rate under 1 drop/min"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Clean all suction line strainer.\nसक्शन लाइन के सभी स्ट्रेनर साफ कर दीजिए।",
+        "result": "Y-strainer basket emptied; wire gauze undamaged"
+      }
+    ]
   }
 ]
