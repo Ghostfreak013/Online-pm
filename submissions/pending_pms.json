@@ -16071,5 +16071,98 @@
         "result": "Clean"
       }
     ]
+  },
+  {
+    "session_id": "20261211160107",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "CHILLER - 2 BS1 CAL1",
+    "machine_id": "UK/PPL/UTI/CH -2- BS1",
+    "sched_date": "2026-12-01",
+    "done_date": "2026-12-11",
+    "done_time": "04:01 PM",
+    "tech_name": "MUKESH",
+    "freq": "1 Months",
+    "link_to_main_machine": "YES",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "Nil",
+    "remarks": "Com 2 cell tube leakage",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check and write chiller LWT and EWT and delta T . \nचिलर के LWT, EWT और डेल्टा T की जाँच करें और लिखें।",
+        "result": "EWT-17.5 LWT-14.0"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Check if any alarm showing on chiller display.\nकृपया सुनिश्चित करें कि चिलर के डिस्प्ले पर कोई अलार्म तो नहीं है।",
+        "result": "Comp 2 falty"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check chiller primary pump working properly.\nचिलर के प्राइमरी और सेकेंडरी पंप के सुचारू रूप से काम करने की जाँच करें।",
+        "result": "Both pump work ok"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Clean chiller primary and secondary pump strainer.\nचिलर के प्राइमरी और सेकेंडरी पंप स्ट्रेनर को साफ करें।",
+        "result": "Cleaning done"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check chiller gland packing leakage if found fill gland packing.\nचिलर ग्लैंड पैकिंग में लीकेज की जाँच करें; यदि लीकेज मिले, तो ग्लैंड पैकिंग भरें।",
+        "result": "All gland packing tight now ok"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check chiller pressure and temperature gauges are working properly.\nजांच लें कि चिलर के प्रेशर और तापमान गेज ठीक से काम कर रहे हैं या नहीं।",
+        "result": "Both gauge working"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check insulation on chiller LP and cooling line including evaporator if found tear rectify.\nचिलर LP और कूलिंग लाइन (इवैपोरेटर सहित) के इन्सुलेशन की जाँच करें; यदि कहीं कटा-फटा मिले, तो उसे ठीक करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Check both cooling tower and primary pump line flow switch working properly.\nजांच लें कि कूलिंग टॉवर और प्राइमरी पंप लाइन, दोनों के फ्लो स्विच ठीक से काम कर रहे हैं या नहीं।",
+        "result": "Primary pump flow switch not working"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check chiller water tank condition.\nचिलर वॉटर टैंक की स्थिति की जाँच करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Clean around area unwanted material of chiller.\nचिलर के आस-पास की जगह से अनावश्यक सामग्री हटाकर उसे साफ करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check and write compressor load and motor amps .\nकंप्रेसर लोड और मोटर एम्प्स की जाँच करें और उन्हें लिखें।",
+        "result": "Com1 19 com2 falt"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Observe any abnormal vibration coming from compressor or motor. \nकंप्रेसर या मोटरों से आने वाले किसी भी असामान्य कंपन पर ध्यान दें।",
+        "result": "Comp 1 working good and com 2 falt"
+      }
+    ]
   }
 ]
