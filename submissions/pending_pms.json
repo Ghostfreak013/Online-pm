@@ -15675,5 +15675,104 @@
         "result": "No"
       }
     ]
+  },
+  {
+    "session_id": "20261211104803",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "AHU - 1 CAL 2 (i) PANAL RM",
+    "machine_id": "UK/PPL/UTI/AH-1",
+    "sched_date": "2026-12-03",
+    "done_date": "2026-12-03",
+    "done_time": "10:48 AM",
+    "tech_name": "SANDEEP",
+    "freq": "1 Months",
+    "link_to_main_machine": "YES",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "Nil",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check overall condition of AHU system Clean if found dirty .\nAHU सिस्टम की कुल स्थिति की जाँच करें; यदि गंदा हो तो उसे साफ़ करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Observe abnormal sound form motor or blower fan during running .\nसंचालन के दौरान मोटर या ब्लोअर फैन से आने वाली असामान्य आवाज़ की जाँच करें।",
+        "result": "No"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check motor and blower fan foundation bolt tightness. ( Ensure electrical supply isolated)\nमोटर और ब्लोअर फैन के फाउंडेशन बोल्ट की कसावट की जाँच करें। (सुनिश्चित करें कि बिजली की आपूर्ति बंद हो।)",
+        "result": "Tight"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Check motor blower fan belt conditon . Change if found deformed.\nमोटर ब्लोअर फैन बेल्ट की स्थिति की जाँच करें। यदि वह खराब या विकृत दिखे, तो उसे बदल दें।",
+        "result": "Ok"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check tightness of Belt. (Tight if required)\nबेल्ट की कसावट जाँचें। (ज़रूरत हो तो कस लें)",
+        "result": "Tight"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check any water leakage from flange of joints.\nफ्लैंज जोड़ों से पानी के रिसाव की जांच करें।",
+        "result": "No leakage"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check condens water drain line . Clean if found chocked.\nकंडेंस्ड वॉटर ड्रेन लाइन की जाँच करें। अगर वह बंद (choked) मिले, तो उसे साफ़ करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Check cooling coil condition , inspect any leakage.\nकूलिंग कॉइल की स्थिति जांचें, किसी भी तरह के रिसाव का निरीक्षण करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check pre and fine filter condition . Clean if  found dust/chocked.\nप्री-फ़िल्टर और फ़ाइन-फ़िल्टर की स्थिति जाँचें। यदि धूल जमी हो या वे चोक (बंद) हों, तो उन्हें साफ़ करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check flow and cooling efect of air at user end .\nउपयोगकर्ता के छोर पर हवा के प्रवाह और शीतलन प्रभाव की जाँच करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check AHU canopy and door condition . Doors shoud be close properly .\nAHU कैनोपी और दरवाज़ों की स्थिति की जाँच करें। दरवाज़े ठीक से बंद होने चाहिए।",
+        "result": "Ok"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check stater box condition. Tight all conections.\nस्टार्टर बॉक्स के कनेक्शन की जाँच करें। सभी कनेक्शनों को कस लें।",
+        "result": "Any"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Check moter amps and log.\nमोटर एम्प्स चेक करें और रिकॉर्ड करें।",
+        "result": "Any"
+      }
+    ]
   }
 ]
