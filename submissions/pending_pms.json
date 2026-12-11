@@ -15304,6 +15304,8 @@
     "spare_2_cell": "D20",
     "spares": "Nil",
     "remarks": "Checked and found OK",
+    "admin_edited_by": "PAWAN",
+    "admin_edited_at": "2026-12-11 15:56:56",
     "entries": [
       {
         "row": 6,
@@ -15369,19 +15371,19 @@
         "row": 16,
         "sn": "11",
         "activity": "Check Blower motor amps during running .\nब्लोअर मोटर के चालू रहने पर एम्पियर की जाँच करें।",
-        "result": "Any"
+        "result": "NA"
       },
       {
         "row": 17,
         "sn": "12",
         "activity": "Check Nozzles weather chocked of not (clean if required).\nनोजल की जांच करें कि वे बंद हैं या नहीं (जरूरत हो तो सफाई करें)।",
-        "result": "Open"
+        "result": "Nozzels cleaned"
       },
       {
         "row": 18,
         "sn": "13",
         "activity": "Check air flow and cooling comfort at the user end.\nएंड-यूज़र के पास एयरफ़्लो और कूलिंग कम्फ़र्ट चेक करें।",
-        "result": "Any"
+        "result": "Ok"
       }
     ]
   },
