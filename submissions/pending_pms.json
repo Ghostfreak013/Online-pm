@@ -15384,5 +15384,104 @@
         "result": "Any"
       }
     ]
+  },
+  {
+    "session_id": "20261211104057",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "COMPRESSOR - 1 (LAM 9)",
+    "machine_id": "UK/PPL/UTI/COMP.-1",
+    "sched_date": "2026-12-02",
+    "done_date": "2026-12-02",
+    "done_time": "10:40 AM",
+    "tech_name": "SANDEEP",
+    "freq": "1 Months",
+    "link_to_main_machine": "YES",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "Nil",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Rectify oil and Air leakages from the compressor joints.\nकंप्रेसर के जॉइंट्स से ऑयल और एयर लीकेज ठीक करें।",
+        "result": "No leakage"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Top-up oil Level of machine ensure recommended level.\nमशीन में तेल का स्तर चेक करें और सुनिश्चित करें कि यह अनुशंसित मात्रा में है।",
+        "result": "Level ok"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Remove Compressor panel filter and clean properly.  \nकंप्रेसर पैनल फ़िल्टर निकालें और उसे अच्छी तरह साफ़ करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Tight Air end drive belt if found lose.\nअगर एयर एंड ड्राइव बेल्ट ढीली हो, तो उसे कस दें।",
+        "result": "Tight"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Clean air intake inner and outer filter properly.\nएयर इनटेक के अंदर और बाहर वाले फिल्टर की अच्छी तरह सफाई करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Tight foundation bolt of compressor motor and air end .\nकंप्रेसर मोटर और एयर एंड के फाउंडेशन बोल्ट को कसें।",
+        "result": "Tight"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Clean Air compressor Canopy properly with waste cotton  .\nवेस्ट कॉटन से एयर कंप्रेसर की कैनोपी को अच्छी तरह साफ करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Clean air compressor air cooler ,oil cooler and it's fan dust.\nएयर कंप्रेसर के एयर कूलर, ऑयल कूलर और उनके पंखे से धूल साफ करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Note down the Amp load of motor on unload and load condition.\nमोटर के अनलोड और लोड की स्थितियों में उसके एम्प लोड को नोट कर लें।",
+        "result": "65 66 68"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check Electrical  wires and electric panel condition.\nबिजली के तारों और इलेक्ट्रिक पैनल की स्थिति की जांच करें।",
+        "result": "Any"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check Auto drain valve working properly.\nजांचें कि ऑटो ड्रेन वाल्व ठीक से काम कर रहा है या नहीं।",
+        "result": "Ok"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Clean Air Dryer condenser and fan.\nएयर ड्रायर के कंडेंसर और पंखे को साफ करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Clean air Dryer Canopy and inside area Properly with cotton waste .\nड्रायर कैनोपी और उसके अंदर के हिस्से को कॉटन वेस्ट (सूती कचरे) से अच्छी तरह साफ करें।",
+        "result": "Clean"
+      }
+    ]
   }
 ]
