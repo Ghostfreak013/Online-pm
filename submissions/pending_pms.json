@@ -15396,7 +15396,7 @@
     "sched_date": "2026-12-02",
     "done_date": "2026-12-02",
     "done_time": "10:40 AM",
-    "tech_name": "SANDEEP",
+    "tech_name": "SANDEEP/PRAMOD",
     "freq": "1 Months",
     "link_to_main_machine": "YES",
     "spare_1": "Nil",
@@ -15405,6 +15405,8 @@
     "spare_2_cell": "D20",
     "spares": "Nil",
     "remarks": "Checked and found OK",
+    "admin_edited_by": "PAWAN",
+    "admin_edited_at": "2026-12-12 05:26:54",
     "entries": [
       {
         "row": 6,
@@ -15458,19 +15460,19 @@
         "row": 14,
         "sn": "9",
         "activity": "Note down the Amp load of motor on unload and load condition.\nमोटर के अनलोड और लोड की स्थितियों में उसके एम्प लोड को नोट कर लें।",
-        "result": "65 66 68"
+        "result": "65amps"
       },
       {
         "row": 15,
         "sn": "10",
         "activity": "Check Electrical  wires and electric panel condition.\nबिजली के तारों और इलेक्ट्रिक पैनल की स्थिति की जांच करें।",
-        "result": "Any"
+        "result": "NA"
       },
       {
         "row": 16,
         "sn": "11",
         "activity": "Check Auto drain valve working properly.\nजांचें कि ऑटो ड्रेन वाल्व ठीक से काम कर रहा है या नहीं।",
-        "result": "Ok"
+        "result": "Ok working"
       },
       {
         "row": 17,
