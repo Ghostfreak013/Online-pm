@@ -15693,15 +15693,17 @@
     "sched_date": "2026-12-03",
     "done_date": "2026-12-03",
     "done_time": "10:48 AM",
-    "tech_name": "SANDEEP",
+    "tech_name": "SANDEEP/PRAMOD",
     "freq": "1 Months",
-    "link_to_main_machine": "YES",
+    "link_to_main_machine": "NO",
     "spare_1": "Nil",
     "spare_1_cell": "C20",
     "spare_2": "Nil",
     "spare_2_cell": "D20",
-    "spares": "Nil",
+    "spares": "",
     "remarks": "Checked and found OK",
+    "admin_edited_by": "PAWAN",
+    "admin_edited_at": "2026-12-12 05:30:33",
     "entries": [
       {
         "row": 6,
@@ -15779,7 +15781,7 @@
         "row": 18,
         "sn": "13",
         "activity": "Check moter amps and log.\nमोटर एम्प्स चेक करें और रिकॉर्ड करें।",
-        "result": "Any"
+        "result": "Na"
       }
     ]
   },
