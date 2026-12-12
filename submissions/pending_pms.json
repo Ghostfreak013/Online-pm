@@ -15897,13 +15897,15 @@
     "done_time": "10:54 AM",
     "tech_name": "SANDEEP",
     "freq": "1 Months",
-    "link_to_main_machine": "YES",
+    "link_to_main_machine": "NO",
     "spare_1": "Nil",
     "spare_1_cell": "C20",
     "spare_2": "Nil",
     "spare_2_cell": "D20",
-    "spares": "Nil",
+    "spares": "",
     "remarks": "Checked and found OK",
+    "admin_edited_by": "PAWAN",
+    "admin_edited_at": "2026-12-12 05:57:17",
     "entries": [
       {
         "row": 6,
@@ -15927,7 +15929,7 @@
         "row": 9,
         "sn": "4",
         "activity": "Check motor blower fan belt conditon . Change if found deformed.\nमोटर ब्लोअर फैन बेल्ट की स्थिति की जाँच करें। यदि वह खराब या विकृत दिखे, तो उसे बदल दें।",
-        "result": "Ok"
+        "result": "Belt condition ok"
       },
       {
         "row": 10,
@@ -15945,7 +15947,7 @@
         "row": 12,
         "sn": "7",
         "activity": "Check condens water drain line . Clean if found chocked.\nकंडेंस्ड वॉटर ड्रेन लाइन की जाँच करें। अगर वह बंद (choked) मिले, तो उसे साफ़ करें।",
-        "result": "Clean"
+        "result": "Clean drain line"
       },
       {
         "row": 13,
@@ -15957,31 +15959,31 @@
         "row": 14,
         "sn": "9",
         "activity": "Check pre and fine filter condition . Clean if  found dust/chocked.\nप्री-फ़िल्टर और फ़ाइन-फ़िल्टर की स्थिति जाँचें। यदि धूल जमी हो या वे चोक (बंद) हों, तो उन्हें साफ़ करें।",
-        "result": "Clean"
+        "result": "Clean both filtters"
       },
       {
         "row": 15,
         "sn": "10",
         "activity": "Check flow and cooling efect of air at user end .\nउपयोगकर्ता के छोर पर हवा के प्रवाह और शीतलन प्रभाव की जाँच करें।",
-        "result": "Ok"
+        "result": "Flow to room Ok"
       },
       {
         "row": 16,
         "sn": "11",
         "activity": "Check AHU canopy and door condition . Doors shoud be close properly .\nAHU कैनोपी और दरवाज़ों की स्थिति की जाँच करें। दरवाज़े ठीक से बंद होने चाहिए।",
-        "result": "Ok"
+        "result": "Sealed well"
       },
       {
         "row": 17,
         "sn": "12",
         "activity": "Check stater box condition. Tight all conections.\nस्टार्टर बॉक्स के कनेक्शन की जाँच करें। सभी कनेक्शनों को कस लें।",
-        "result": "Any"
+        "result": "Checked ok"
       },
       {
         "row": 18,
         "sn": "13",
         "activity": "Check moter amps and log.\nमोटर एम्प्स चेक करें और रिकॉर्ड करें।",
-        "result": "No"
+        "result": "15 amps ok"
       }
     ]
   },
