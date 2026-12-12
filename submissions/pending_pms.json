@@ -16843,5 +16843,197 @@
         "result": "No abnormal vibration coming"
       }
     ]
+  },
+  {
+    "session_id": "20261212123319",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "AIR WASHER - 8 (DICOR LINE)",
+    "machine_id": "UK/PPL/UTI/AW - 8",
+    "sched_date": "2026-12-09",
+    "done_date": "2026-12-09",
+    "done_time": "12:33 PM",
+    "tech_name": "MUKESH",
+    "freq": "1 Months",
+    "link_to_main_machine": "YES",
+    "spare_1": "Nil",
+    "spare_1_cell": "E20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "Nil",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check water level of Air washer sump.\nएयर वॉशर सम्प के जल स्तर की जाँच करें।",
+        "result": "Level ok"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Check float valve is working Fine .\nजांच लें कि फ्लोट वाल्व ठीक से काम कर रहा है।",
+        "result": "Working properly"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check water circulation motor is working properly ( ensure not running Dry).\nजांच लें कि पानी का सर्कुलेशन मोटर ठीक से काम कर रहा है या नहीं (ध्यान रखें कि यह सूखा न चले)।",
+        "result": "Pump work"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Check condition and cleanness of honeycomb.\nहनीकॉम्ब की स्थिति और साफ-सफाई की जांच करें।",
+        "result": "Honeycomb condition clean"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check condition and cleanness of filters .\nहनीकॉम्ब की स्थिति और साफ-सफाई की जांच करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check operation of Blower fan and noticed any abnormal sound from it.\nब्लोअर फैन के कामकाज की जाँच करें और देखें कि क्या उससे कोई असामान्य आवाज़ आ रही है।",
+        "result": "Blower condition ok"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check vibration from blower and motor during running.\nचलते समय ब्लोअर और मोटर में कंपन की जाँच करें।",
+        "result": "No abnormal vibration"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Ensure overall cleanness of all around and inside area of air washer .\nएयर वॉशर के अंदर और उसके आस-पास के पूरे क्षेत्र की साफ-सफाई सुनिश्चित करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check motor blower pulley tightness.\nमोटर ब्लोअर पुली टाइट है या नहीं, यह देखें।",
+        "result": "Ok"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check number of belt and write its name and size.\nबेल्ट की संख्या देखें और उसका नाम तथा आकार लिखें।",
+        "result": "B128"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check Blower motor amps during running .\nब्लोअर मोटर के चालू रहने पर एम्पियर की जाँच करें।",
+        "result": "Na"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check Nozzles weather chocked of not (clean if required).\nनोजल की जांच करें कि वे बंद हैं या नहीं (जरूरत हो तो सफाई करें)।",
+        "result": "Cleaning done"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Check air flow and cooling comfort at the user end.\nएंड-यूज़र के पास एयरफ़्लो और कूलिंग कम्फ़र्ट चेक करें।",
+        "result": "Ok"
+      }
+    ]
+  },
+  {
+    "session_id": "20261212145605",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "CHILLER - 4 BS3 LAM 7&3",
+    "machine_id": "UK/PPL/UTI/CH -4- BS3",
+    "sched_date": "2026-12-05",
+    "done_date": "2026-12-05",
+    "done_time": "02:56 PM",
+    "tech_name": "MUKESH",
+    "freq": "1 Months",
+    "link_to_main_machine": "YES",
+    "spare_1": "Nil",
+    "spare_1_cell": "E20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "Nil",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check and write chiller LWT and EWT and delta T . \nचिलर के LWT, EWT और डेल्टा T की जाँच करें और लिखें।",
+        "result": "Ewt-18.8 Lwt-18.0"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Check if any alarm showing on chiller display.\nकृपया सुनिश्चित करें कि चिलर के डिस्प्ले पर कोई अलार्म तो नहीं है।",
+        "result": "No alarm showing"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check chiller primary pump working properly.\nचिलर के प्राइमरी और सेकेंडरी पंप के सुचारू रूप से काम करने की जाँच करें।",
+        "result": "Both pump working good"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Clean chiller primary and secondary pump strainer.\nचिलर के प्राइमरी और सेकेंडरी पंप स्ट्रेनर को साफ करें।",
+        "result": "Done"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check chiller gland packing leakage if found fill gland packing.\nचिलर ग्लैंड पैकिंग में लीकेज की जाँच करें; यदि लीकेज मिले, तो ग्लैंड पैकिंग भरें।",
+        "result": "Gland packing fitted and tighted"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check chiller pressure and temperature gauges are working properly.\nजांच लें कि चिलर के प्रेशर और तापमान गेज ठीक से काम कर रहे हैं या नहीं।",
+        "result": "Both are working"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check insulation on chiller LP and cooling line including evaporator if found tear rectify.\nचिलर LP और कूलिंग लाइन (इवैपोरेटर सहित) के इन्सुलेशन की जाँच करें; यदि कहीं कटा-फटा मिले, तो उसे ठीक करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Check both cooling tower and primary pump line flow switch working properly.\nजांच लें कि कूलिंग टॉवर और प्राइमरी पंप लाइन, दोनों के फ्लो स्विच ठीक से काम कर रहे हैं या नहीं।",
+        "result": "Both are working"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check chiller water tank condition.\nचिलर वॉटर टैंक की स्थिति की जाँच करें।",
+        "result": "Good"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Clean around area unwanted material of chiller.\nचिलर के आस-पास की जगह से अनावश्यक सामग्री हटाकर उसे साफ करें।",
+        "result": "Done"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check and write compressor load and motor amps .\nकंप्रेसर लोड और मोटर एम्प्स की जाँच करें और उन्हें लिखें।",
+        "result": "C1-20 amp,C2-19amp"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Observe any abnormal vibration coming from compressor or motor. \nकंप्रेसर या मोटरों से आने वाले किसी भी असामान्य कंपन पर ध्यान दें।",
+        "result": "No abnormal vibration coming"
+      }
+    ]
   }
 ]
