@@ -16285,15 +16285,17 @@
     "sched_date": "2026-12-11",
     "done_date": "2026-12-11",
     "done_time": "04:14 PM",
-    "tech_name": "MUKESH",
+    "tech_name": "RAJESH/MUKESH",
     "freq": "1 Months",
-    "link_to_main_machine": "YES",
+    "link_to_main_machine": "NO",
     "spare_1": "Nil",
     "spare_1_cell": "HOOK LOCK FITTED",
     "spare_2": "Nil",
     "spare_2_cell": "D20",
-    "spares": "Nil",
+    "spares": "",
     "remarks": "Need to increase length of remote's wire and remote change",
+    "admin_edited_by": "PAWAN",
+    "admin_edited_at": "2026-12-12 05:59:23",
     "entries": [
       {
         "row": 6,
@@ -16371,7 +16373,7 @@
         "row": 18,
         "sn": "13",
         "activity": "Perform load test of crane/hoist after maintenance.\nप्रिवेंटिव मेंटेनेंस के बाद क्रेन का लोड टेस्ट करें।",
-        "result": "Ok"
+        "result": "Done 1100kg bag"
       }
     ]
   },
