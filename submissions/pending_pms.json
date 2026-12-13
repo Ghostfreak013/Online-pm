@@ -17326,5 +17326,104 @@
         "result": "Tested"
       }
     ]
+  },
+  {
+    "session_id": "20261213153832",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "AIR WASHER - 10 (FABRIC WARP)",
+    "machine_id": "UK/PPL/UTI/AW - 10",
+    "sched_date": "2026-12-13",
+    "done_date": "2026-12-13",
+    "done_time": "03:38 pm",
+    "tech_name": "RAJESH",
+    "freq": "1 Months",
+    "link_to_main_machine": "YES",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "Nil",
+    "remarks": "Check and found normal working",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check water level of Air washer sump.\nएयर वॉशर सम्प के जल स्तर की जाँच करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Check float valve is working Fine .\nजांच लें कि फ्लोट वाल्व ठीक से काम कर रहा है।",
+        "result": "Float valve is working fine"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check water circulation motor is working properly ( ensure not running Dry).\nजांच लें कि पानी का सर्कुलेशन मोटर ठीक से काम कर रहा है या नहीं (ध्यान रखें कि यह सूखा न चले)।",
+        "result": "Is working"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Check condition and cleanness of honeycomb.\nहनीकॉम्ब की स्थिति और साफ-सफाई की जांच करें।",
+        "result": "Good condition of honeycomb"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check condition and cleanness of filters .\nहनीकॉम्ब की स्थिति और साफ-सफाई की जांच करें।",
+        "result": "Verified"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check operation of Blower fan and noticed any abnormal sound from it.\nब्लोअर फैन के कामकाज की जाँच करें और देखें कि क्या उससे कोई असामान्य आवाज़ आ रही है।",
+        "result": "No"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check vibration from blower and motor during running.\nचलते समय ब्लोअर और मोटर में कंपन की जाँच करें।",
+        "result": "Verified"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Ensure overall cleanness of all around and inside area of air washer .\nएयर वॉशर के अंदर और उसके आस-पास के पूरे क्षेत्र की साफ-सफाई सुनिश्चित करें।",
+        "result": "Cleaned"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check motor blower pulley tightness.\nमोटर ब्लोअर पुली टाइट है या नहीं, यह देखें।",
+        "result": "Is tight"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check number of belt and write its name and size.\nबेल्ट की संख्या देखें और उसका नाम तथा आकार लिखें।",
+        "result": "SUNLUX B2250"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check Blower motor amps during running .\nब्लोअर मोटर के चालू रहने पर एम्पियर की जाँच करें।",
+        "result": "No check"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check Nozzles weather chocked of not (clean if required).\nनोजल की जांच करें कि वे बंद हैं या नहीं (जरूरत हो तो सफाई करें)।",
+        "result": "Checked and found ok"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Check air flow and cooling comfort at the user end.\nएंड-यूज़र के पास एयरफ़्लो और कूलिंग कम्फ़र्ट चेक करें।",
+        "result": "Checked and found ok"
+      }
+    ]
   }
 ]
