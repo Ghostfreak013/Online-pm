@@ -18310,5 +18310,296 @@
         "result": "No abnormal vibration coming"
       }
     ]
+  },
+  {
+    "session_id": "20261213120029",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "AIR WASHER - 4 (CAL 2)",
+    "machine_id": "UK/PPL/UTI/AW - 4",
+    "sched_date": "2026-12-06",
+    "done_date": "2026-12-06",
+    "done_time": "12:00 PM",
+    "tech_name": "SANDEEP",
+    "freq": "1 Months",
+    "link_to_main_machine": "YES",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "Nil",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check water level of Air washer sump.\nएयर वॉशर सम्प के जल स्तर की जाँच करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Check float valve is working Fine .\nजांच लें कि फ्लोट वाल्व ठीक से काम कर रहा है।",
+        "result": "Properly work"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check water circulation motor is working properly ( ensure not running Dry).\nजांच लें कि पानी का सर्कुलेशन मोटर ठीक से काम कर रहा है या नहीं (ध्यान रखें कि यह सूखा न चले)।",
+        "result": "Ok"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Check condition and cleanness of honeycomb.\nहनीकॉम्ब की स्थिति और साफ-सफाई की जांच करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check condition and cleanness of filters .\nहनीकॉम्ब की स्थिति और साफ-सफाई की जांच करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check operation of Blower fan and noticed any abnormal sound from it.\nब्लोअर फैन के कामकाज की जाँच करें और देखें कि क्या उससे कोई असामान्य आवाज़ आ रही है।",
+        "result": "No vibration"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check vibration from blower and motor during running.\nचलते समय ब्लोअर और मोटर में कंपन की जाँच करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Ensure overall cleanness of all around and inside area of air washer .\nएयर वॉशर के अंदर और उसके आस-पास के पूरे क्षेत्र की साफ-सफाई सुनिश्चित करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check motor blower pulley tightness.\nमोटर ब्लोअर पुली टाइट है या नहीं, यह देखें।",
+        "result": "Tight"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check number of belt and write its name and size.\nबेल्ट की संख्या देखें और उसका नाम तथा आकार लिखें।",
+        "result": "B128"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check Blower motor amps during running .\nब्लोअर मोटर के चालू रहने पर एम्पियर की जाँच करें।",
+        "result": "No"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check Nozzles weather chocked of not (clean if required).\nनोजल की जांच करें कि वे बंद हैं या नहीं (जरूरत हो तो सफाई करें)।",
+        "result": "Clean"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Check air flow and cooling comfort at the user end.\nएंड-यूज़र के पास एयरफ़्लो और कूलिंग कम्फ़र्ट चेक करें।",
+        "result": "Ok"
+      }
+    ]
+  },
+  {
+    "session_id": "20261213162854",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "CHILLER - 6 BK3(DICOR M9-M10)",
+    "machine_id": "UK/PPL/UTI/CH -6- BK3",
+    "sched_date": "2026-12-13",
+    "done_date": "2026-12-13",
+    "done_time": "04:28 PM",
+    "tech_name": "SANDEEP",
+    "freq": "1 Months",
+    "link_to_main_machine": "YES",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "Nil",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check and write chiller LWT and EWT and delta T . \nचिलर के LWT, EWT और डेल्टा T की जाँच करें और लिखें।",
+        "result": "Ok"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Check if any alarm showing on chiller display.\nकृपया सुनिश्चित करें कि चिलर के डिस्प्ले पर कोई अलार्म तो नहीं है।",
+        "result": "No"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Check chiller primary pump working properly.\nचिलर के प्राइमरी और सेकेंडरी पंप के सुचारू रूप से काम करने की जाँच करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Clean chiller primary and secondary pump strainer.\nचिलर के प्राइमरी और सेकेंडरी पंप स्ट्रेनर को साफ करें।",
+        "result": "No"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Check chiller gland packing leakage if found fill gland packing.\nचिलर ग्लैंड पैकिंग में लीकेज की जाँच करें; यदि लीकेज मिले, तो ग्लैंड पैकिंग भरें।",
+        "result": "No"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Check chiller pressure and temperature gauges are working properly.\nजांच लें कि चिलर के प्रेशर और तापमान गेज ठीक से काम कर रहे हैं या नहीं।",
+        "result": "Ok"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check insulation on chiller LP and cooling line including evaporator if found tear rectify.\nचिलर LP और कूलिंग लाइन (इवैपोरेटर सहित) के इन्सुलेशन की जाँच करें; यदि कहीं कटा-फटा मिले, तो उसे ठीक करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Check both cooling tower and primary pump line flow switch working properly.\nजांच लें कि कूलिंग टॉवर और प्राइमरी पंप लाइन, दोनों के फ्लो स्विच ठीक से काम कर रहे हैं या नहीं।",
+        "result": "Ok"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check chiller water tank condition.\nचिलर वॉटर टैंक की स्थिति की जाँच करें।",
+        "result": "Level ok"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Clean around area unwanted material of chiller.\nचिलर के आस-पास की जगह से अनावश्यक सामग्री हटाकर उसे साफ करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check and write compressor load and motor amps .\nकंप्रेसर लोड और मोटर एम्प्स की जाँच करें और उन्हें लिखें।",
+        "result": "No"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Observe any abnormal vibration coming from compressor or motor. \nकंप्रेसर या मोटरों से आने वाले किसी भी असामान्य कंपन पर ध्यान दें।",
+        "result": "No"
+      }
+    ]
+  },
+  {
+    "session_id": "20261214120540",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "COMPRESSOR - 5 (CAL 5)",
+    "machine_id": "UK/PPL/UTI/COMP.-5",
+    "sched_date": "2026-12-14",
+    "done_date": "2026-12-14",
+    "done_time": "12:05 PM",
+    "tech_name": "SANDEEP",
+    "freq": "1 Months",
+    "link_to_main_machine": "YES",
+    "spare_1": "Nil",
+    "spare_1_cell": "C20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "Nil",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Rectify oil and Air leakages from the compressor joints.\nकंप्रेसर के जॉइंट्स से ऑयल और एयर लीकेज ठीक करें।",
+        "result": "Minar leakage"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Top-up oil Level of machine ensure recommended level.\nमशीन में तेल का स्तर चेक करें और सुनिश्चित करें कि यह अनुशंसित मात्रा में है।",
+        "result": "Level ok"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Remove Compressor panel filter and clean properly.  \nकंप्रेसर पैनल फ़िल्टर निकालें और उसे अच्छी तरह साफ़ करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Tight Air end drive belt if found lose.\nअगर एयर एंड ड्राइव बेल्ट ढीली हो, तो उसे कस दें।",
+        "result": "Tight"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Clean air intake inner and outer filter properly.\nएयर इनटेक के अंदर और बाहर वाले फिल्टर की अच्छी तरह सफाई करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Tight foundation bolt of compressor motor and air end .\nकंप्रेसर मोटर और एयर एंड के फाउंडेशन बोल्ट को कसें।",
+        "result": "Tight"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Clean Air compressor Canopy properly with waste cotton  .\nवेस्ट कॉटन से एयर कंप्रेसर की कैनोपी को अच्छी तरह साफ करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Clean air compressor air cooler ,oil cooler and it's fan dust.\nएयर कंप्रेसर के एयर कूलर, ऑयल कूलर और उनके पंखे से धूल साफ करें।",
+        "result": "Clean"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Note down the Amp load of motor on unload and load condition.\nमोटर के अनलोड और लोड की स्थितियों में उसके एम्प लोड को नोट कर लें।",
+        "result": "No"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check Electrical  wires and electric panel condition.\nबिजली के तारों और इलेक्ट्रिक पैनल की स्थिति की जांच करें।",
+        "result": "No"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check Auto drain valve working properly.\nजांचें कि ऑटो ड्रेन वाल्व ठीक से काम कर रहा है या नहीं।",
+        "result": "Not ok"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Clean Air Dryer condenser and fan.\nएयर ड्रायर के कंडेंसर और पंखे को साफ करें।",
+        "result": "Not"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Clean air Dryer Canopy and inside area Properly with cotton waste .\nड्रायर कैनोपी और उसके अंदर के हिस्से को कॉटन वेस्ट (सूती कचरे) से अच्छी तरह साफ करें।",
+        "result": "Not"
+      }
+    ]
   }
 ]
