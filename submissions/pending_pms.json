@@ -17920,5 +17920,104 @@
         "result": "Ok"
       }
     ]
+  },
+  {
+    "session_id": "20261214091139",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "HOIST-19 (AUTO CONV KL)",
+    "machine_id": "UK/PPL/UTI/HO - 19",
+    "sched_date": "2026-12-12",
+    "done_date": "2026-12-12",
+    "done_time": "09:11 AM",
+    "tech_name": "MUKESH",
+    "freq": "1 Months",
+    "link_to_main_machine": "YES",
+    "spare_1": "Nil",
+    "spare_1_cell": "E20",
+    "spare_2": "Nil",
+    "spare_2_cell": "D20",
+    "spares": "Nil",
+    "remarks": "Checked and found OK",
+    "entries": [
+      {
+        "row": 6,
+        "sn": "1",
+        "activity": "Check operation of all functional mechanisms including operation, brakes and remote control.\nसभी फंक्शनल मैकेनिज्म, उनके काम करने के तरीके, ब्रेक और रिमोट कंट्रोल को चेक करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 7,
+        "sn": "2",
+        "activity": "Visually inspect each component of the hoist normally used in lifting the load, traveling or lowering the load.\nहोइस्ट के उन सभी हिस्सों की अच्छी तरह जांच करें जिनका उपयोग आमतौर पर वजन उठाने, इधर-उधर ले जाने या नीचे रखने में होता है।",
+        "result": "Ok"
+      },
+      {
+        "row": 8,
+        "sn": "3",
+        "activity": "Inspect link chain for any damage like.\n 1.  Open link 2. Excessive Wear 3. Corrosion  \nलिंक चेन में किसी भी तरह के नुकसान की जांच करें, जैसे:\n1. खुला लिंक 2. अत्यधिक घिसाव 3. जंग",
+        "result": "Chain condition good"
+      },
+      {
+        "row": 9,
+        "sn": "4",
+        "activity": "Visually inspect entire hoist and body for the sign of damage which might cause serious incident.\nपूरे होइस्ट और बॉडी का देखकर निरीक्षण करें कि कहीं कोई ऐसी क्षति तो नहीं है, जिससे कोई गंभीर घटना हो सकती है।",
+        "result": "Ok"
+      },
+      {
+        "row": 10,
+        "sn": "5",
+        "activity": "Inspect hook ,lock condition  and link chain condition .\nहुक, लॉक और लिंक चेन की स्थिति की जाँच करें।",
+        "result": "Both are looking good"
+      },
+      {
+        "row": 11,
+        "sn": "6",
+        "activity": "Inspect I beam or  track rail in which hoist is traveling .\nउस I-बीम या ट्रैक रेल का निरीक्षण करें जिस पर होइस्ट चल रही है।",
+        "result": "Ok"
+      },
+      {
+        "row": 12,
+        "sn": "7",
+        "activity": "Check tightness of all nut bolts and scraw .\nसभी नट-बोल्ट और स्क्रू के ढीलेपन की जाँच करें।",
+        "result": "All bolt tighted"
+      },
+      {
+        "row": 13,
+        "sn": "8",
+        "activity": "Observe any abnormal vibration and sound coming from hoist during running .\nहोइस्ट के संचालन के समय किसी भी असामान्य कंपन और आवाज़ पर नज़र रखें।",
+        "result": "No abnormal vibration coming"
+      },
+      {
+        "row": 14,
+        "sn": "9",
+        "activity": "Check grease and oil level of gearbox and other lubrication required parts .\nगियरबॉक्स और लुब्रिकेशन की आवश्यकता वाले अन्य हिस्सों में ग्रीस और तेल के स्तर की जाँच करें।",
+        "result": "Oil level ok"
+      },
+      {
+        "row": 15,
+        "sn": "10",
+        "activity": "Check braking system and maintain recommended gap in between motor brake disc and stater coil(0.5-0.9mm) .\nब्रेकिंग सिस्टम की जांच करें और मोटर ब्रेक डिस्क और स्टेटर कॉइल के बीच 0.5-0.9 मिमी का अंतर बनाए रखें।",
+        "result": "Ok"
+      },
+      {
+        "row": 16,
+        "sn": "11",
+        "activity": "Check electrical panel wiring connection and condition .\nइलेक्ट्रिकल पैनल की वायरिंग के कनेक्शन और स्थिति की जाँच करें।",
+        "result": "Ok"
+      },
+      {
+        "row": 17,
+        "sn": "12",
+        "activity": "Check hoist wire joint and remote condition that all buttons and  functions are working properly.\nहोइस्ट वायर के जोड़ और रिमोट की स्थिति की जाँच करें, और सुनिश्चित करें कि सभी बटन और फ़ंक्शन ठीक से काम कर रहे हैं।",
+        "result": "Ok"
+      },
+      {
+        "row": 18,
+        "sn": "13",
+        "activity": "Perform load test of crane/hoist after maintenance.\nप्रिवेंटिव मेंटेनेंस के बाद होइस्ट का लोड टेस्ट करें।",
+        "result": "Ok"
+      }
+    ]
   }
 ]
