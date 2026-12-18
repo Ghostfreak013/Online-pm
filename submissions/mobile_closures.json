@@ -2285,5 +2285,89 @@
         "result": "Ok"
       }
     ]
+  },
+  {
+    "closure_id": "CLS_20261218214646",
+    "session_id": "20261218214646",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "HOIST-19 (AUTO CONV KL)",
+    "machine_id": "UK/PPL/UTI/HO - 19",
+    "sched_date": "2026-12-12",
+    "tech_name": "RAJESH/PRAMOD",
+    "closed_by": "PAWAN JOSHI",
+    "closed_date": "2026-12-12",
+    "closed_time": "09:46 pm",
+    "remarks": "Closed by Admin via Mobile Batch"
+  },
+  {
+    "closure_id": "CLS_20261218214647",
+    "session_id": "20261218214647",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "AIR WASHER - 10 (FABRIC WARP)",
+    "machine_id": "UK/PPL/UTI/AW - 10",
+    "sched_date": "2026-12-13",
+    "tech_name": "SANDEEP/GANGARAM",
+    "closed_by": "PAWAN JOSHI",
+    "closed_date": "2026-12-13",
+    "closed_time": "09:46 pm",
+    "remarks": "Closed by Admin via Mobile Batch"
+  },
+  {
+    "closure_id": "CLS_20261218214648",
+    "session_id": "20261218214648",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "AIR WASHER 14 (M1-M6 LINE FABRIC)",
+    "machine_id": "UK/PPL/UTI/AW - 14",
+    "sched_date": "2026-12-13",
+    "tech_name": "SANDEEP/GANGARAM",
+    "closed_by": "PAWAN JOSHI",
+    "closed_date": "2026-12-13",
+    "closed_time": "09:46 pm",
+    "remarks": "Closed by Admin via Mobile Batch"
+  },
+  {
+    "closure_id": "CLS_20261218214649",
+    "session_id": "20261218214649",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "EOT 8 (FABRIC OFFICE)",
+    "machine_id": "UK/PPL/UTI/EOT - 8",
+    "sched_date": "2026-12-13",
+    "tech_name": "RAJESH/MUKESH",
+    "closed_by": "PAWAN JOSHI",
+    "closed_date": "2026-12-13",
+    "closed_time": "09:46 pm",
+    "remarks": "Closed by Admin via Mobile Batch"
+  },
+  {
+    "closure_id": "CLS_20261218214650",
+    "session_id": "20261218214650",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "CHILLER - 6 BK3(DICOR M9-M10)",
+    "machine_id": "UK/PPL/UTI/CH -6- BK3",
+    "sched_date": "2026-12-13",
+    "tech_name": "RAJESH/MUKESH",
+    "closed_by": "PAWAN JOSHI",
+    "closed_date": "2026-12-13",
+    "closed_time": "09:46 pm",
+    "remarks": "Closed by Admin via Mobile Batch"
+  },
+  {
+    "closure_id": "CLS_20261218214651",
+    "session_id": "20261218214651",
+    "pm_month": "DEC",
+    "pm_year": "2026",
+    "machine_name": "CHILLER -  8 BK5 (DICOR M1-M2)",
+    "machine_id": "UK/PPL/UTI/CH -8- BK5",
+    "sched_date": "2026-12-14",
+    "tech_name": "SANDEEP/PRAMOD",
+    "closed_by": "PAWAN JOSHI",
+    "closed_date": "2026-12-14",
+    "closed_time": "09:46 pm",
+    "remarks": "Closed by Admin via Mobile Batch"
   }
 ]
