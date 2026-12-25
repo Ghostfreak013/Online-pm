@@ -50,6 +50,7 @@ jobs:
             [ -f manifest.json ] && cp manifest.json www/
             [ -f icon.png ] && cp icon.png www/
           fi
+          # Keep exact pre-extracted Android mipmaps if bundled in zip
           if [ -d www/android_icons ]; then
             cp -r www/android_icons/* _pkg_icons/
             rm -rf www/android_icons
@@ -58,23 +59,48 @@ jobs:
           test -f www/index.html
           ls -la www/
 
-      - name: Inject Inbuilt GitHub & Gemini Tokens
+      - name: Compute Version (Auto-Detected from App) & Inject Secrets
         env:
           SYNC_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          VER_CODE=$(( 200 + ${{ github.run_number }} ))
+          APP_MM=$(node <<'EOF'
+          const fs = require("fs");
+          const h = fs.readFileSync("www/index.html", "utf8");
+          const m = h.match(/APP_VERSION_MAJOR_MINOR\s*=\s*['"](\d+\.\d+)['"]/);
+          console.log(m ? m[1] : "9.5");
+          EOF
+          )
+          VER_NAME="${APP_MM}.${VER_CODE}"
+          echo "Detected App Major.Minor: ${APP_MM} -> Full Version: ${VER_NAME}"
+          echo "VER_CODE=${VER_CODE}" >> "$GITHUB_ENV"
+          echo "VER_NAME=${VER_NAME}" >> "$GITHUB_ENV"
+          export VER_CODE VER_NAME
           node -e '
             const fs = require("fs");
             let html = fs.readFileSync("www/index.html", "utf8");
-            const tok = (process.env.SYNC_TOKEN || "").trim();
+            const tok = (process.env.SYNC_TOKEN || "").replace(/[^\x21-\x7E]/g, "").trim();
             const gkey = (process.env.GEMINI_KEY || "").trim();
+            const vName = (process.env.VER_NAME || "").trim();
+            const vCode = (process.env.VER_CODE || "").trim();
             if (tok) {
-              html = html.replace(/__INJECT_GH_TOKEN__/g, tok).replace(/PASTE_YOUR_TOKEN_HERE/g, tok);
-              console.log("Injected GH_SYNC_TOKEN into www/index.html");
+              html = html.replace("__INJECT_GH_TOKEN__", () => tok).replace("PASTE_YOUR_TOKEN_HERE", () => tok);
+              console.log("Injected GH_SYNC_TOKEN into www/index.html (len=" + tok.length + ", prefix=" + tok.slice(0, 4) + ")");
+            } else {
+              console.log("::warning::GH_SYNC_TOKEN secret is EMPTY! Set it in Settings -> Secrets -> Actions.");
             }
             if (gkey) {
-              html = html.replace(/__INJECT_GEMINI_KEY__/g, gkey);
-              console.log("Injected GEMINI_API_KEY into www/index.html");
+              html = html.replace("__INJECT_GEMINI_KEY__", () => gkey);
+              console.log("Injected GEMINI_API_KEY into www/index.html (len=" + gkey.length + ")");
+            }
+            if (vName) {
+              html = html.replace("__INJECT_APP_VERSION__", () => vName);
+              console.log("Injected APP_VERSION:", vName);
+            }
+            if (vCode) {
+              html = html.replace("__INJECT_APP_VER_CODE__", () => vCode);
+              console.log("Injected APP_VER_CODE:", vCode);
             }
             fs.writeFileSync("www/index.html", html, "utf8");
           '
@@ -86,7 +112,7 @@ jobs:
           cat <<'EOF' > capacitor.config.json
           {
             "appId": "com.pioneer.utilitypm",
-            "appName": "Utility PM Mobile",
+            "appName": "Utility Mobile PM",
             "webDir": "www",
             "bundledWebRuntime": false,
             "server": {
@@ -97,13 +123,69 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Apply Exact Original App Logo (Zero Logo Change)
+      - name: Lock Android App to Pure White Mode & Enable Notification Permission
         run: |
+          python3 - <<'PY'
+          import os, glob, re
+
+          # 1. Add POST_NOTIFICATIONS permission for Android 13+
+          mf_path = "android/app/src/main/AndroidManifest.xml"
+          if os.path.exists(mf_path):
+              with open(mf_path, "r", encoding="utf-8") as f:
+                  mf = f.read()
+              perm = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />'
+              if "POST_NOTIFICATIONS" not in mf:
+                  mf = mf.replace("<application", perm + "\n    <application", 1)
+              with open(mf_path, "w", encoding="utf-8") as f:
+                  f.write(mf)
+              print("Updated AndroidManifest.xml with POST_NOTIFICATIONS")
+
+          # 2. Enforce Light / White theme in styles.xml (prevent Android Force Dark)
+          styles_path = "android/app/src/main/res/values/styles.xml"
+          if os.path.exists(styles_path):
+              with open(styles_path, "r", encoding="utf-8") as f:
+                  st = f.read()
+              st = st.replace("Theme.AppCompat.DayNight", "Theme.AppCompat.Light")
+              st = st.replace("Theme.MaterialComponents.DayNight", "Theme.MaterialComponents.Light")
+              light_items = '''        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>'''
+              if "android:forceDarkAllowed" not in st:
+                  st = re.sub(r'(name="AppTheme\.NoActionBar"[^>]*>)', r'\1\n' + light_items, st, count=1)
+              with open(styles_path, "w", encoding="utf-8") as f:
+                  f.write(st)
+              print("Updated styles.xml to Pure White Light Mode")
+
+          # 3. Force AppCompatDelegate.MODE_NIGHT_NO in MainActivity.java
+          for ma_path in glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True):
+              with open(ma_path, "r", encoding="utf-8") as f:
+                  ma = f.read()
+              if "MODE_NIGHT_NO" not in ma:
+                  ma = ma.replace(
+                      "import com.getcapacitor.BridgeActivity;",
+                      "import android.os.Bundle;\nimport androidx.appcompat.app.AppCompatDelegate;\nimport com.getcapacitor.BridgeActivity;"
+                  )
+                  ma = re.sub(
+                      r"(public class MainActivity extends BridgeActivity\s*\{)",
+                      r"\1\n    @Override\n    public void onCreate(Bundle savedInstanceState) {\n        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);\n        super.onCreate(savedInstanceState);\n    }",
+                      ma,
+                      count=1
+                  )
+                  with open(ma_path, "w", encoding="utf-8") as f:
+                      f.write(ma)
+                  print("Patched MainActivity.java with MODE_NIGHT_NO:", ma_path)
+          PY
+
+      - name: Apply Bright Utility Mobile PM App Logo
+        run: |
+          # Remove default Capacitor adaptive XML so Android uses our exact PNG mipmaps
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           rm -f android/app/src/main/res/drawable*/ic_launcher*.xml
 
           if [ -f _pkg_icons/xxxhdpi.png ] && [ -f _pkg_icons/xxhdpi.png ] && [ -f _pkg_icons/xhdpi.png ] && [ -f _pkg_icons/hdpi.png ] && [ -f _pkg_icons/mdpi.png ]; then
-            echo "Applying pixel-exact original Utility PM logo (extracted from 6.4.196)..."
+            echo "Applying bright Utility Mobile PM white-background app logo..."
             for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
               mkdir -p "android/app/src/main/res/mipmap-$d"
               cp "_pkg_icons/$d.png" "android/app/src/main/res/mipmap-$d/ic_launcher.png"
@@ -138,14 +220,10 @@ jobs:
           fi
           ls -la android/app/src/main/res/mipmap-xxxhdpi/
 
-      - name: Set Auto-Incrementing Version Code (Strictly > 196)
+      - name: Apply Version Code to Android Gradle (Strictly > 196)
         run: |
-          VER_CODE=$(( 200 + ${{ github.run_number }} ))
-          VER_NAME="7.6.${VER_CODE}"
           sed -i "s/versionCode [0-9]*/versionCode ${VER_CODE}/g" android/app/build.gradle
           sed -i "s/versionName \".*\"/versionName \"${VER_NAME}\"/g" android/app/build.gradle
-          echo "VER_CODE=${VER_CODE}" >> "$GITHUB_ENV"
-          echo "VER_NAME=${VER_NAME}" >> "$GITHUB_ENV"
           grep -E "applicationId|versionCode|versionName" android/app/build.gradle
 
       - name: Build Signed Direct-Update Release APK
@@ -167,9 +245,11 @@ jobs:
             exit 1
           fi
 
+          # Decode keystore cleanly
           printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > android/app/release.keystore
           keytool -list -v -keystore android/app/release.keystore -storepass "$KEYSTORE_PASS" -alias "$KEY_ALIAS" | grep -E "Alias name:|Owner:|SHA1:" || true
 
+          # Safely inject signingConfigs.release into android/app/build.gradle
           python3 - <<'PY'
           import re
           path = "android/app/build.gradle"
@@ -208,6 +288,7 @@ jobs:
           echo "Built APK: $APK_OUT"
           cp "$APK_OUT" "../dist/Utility-PM-Mobile-${VER_NAME}.apk"
 
+          # Verify APK signature & compare SHA-1 with 6.4.196 (4E:14:E5:E8:94:A6:0F:6E:61:A6:AC:E3:18:B9:16:9F:E3:62:92:34)
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
           CERT_OUT=$("$APKSIGNER" verify --print-certs "../dist/Utility-PM-Mobile-${VER_NAME}.apk")
           echo "$CERT_OUT"
@@ -218,6 +299,29 @@ jobs:
           fi
           ls -lh "../dist/Utility-PM-Mobile-${VER_NAME}.apk"
 
+      - name: Keep latest-apk Release Clean (Remove Old APKs So Update Banner Always Sees Newest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node -e '
+            const repo = process.env.GITHUB_REPOSITORY;
+            const tok = process.env.GH_TOKEN;
+            if (!repo || !tok) process.exit(0);
+            const hdrs = { Authorization: `Bearer ${tok}`, Accept: "application/vnd.github+json", "User-Agent": "gh-actions" };
+            (async () => {
+              const r = await fetch(`https://api.github.com/repos/${repo}/releases/tags/latest-apk`, { headers: hdrs });
+              if (!r.ok) { console.log("No existing latest-apk release yet (status " + r.status + ")"); return; }
+              const rel = await r.json();
+              const assets = Array.isArray(rel.assets) ? rel.assets : [];
+              for (const a of assets) {
+                if (/\.apk$/i.test(a.name || "")) {
+                  const del = await fetch(`https://api.github.com/repos/${repo}/releases/assets/${a.id}`, { method: "DELETE", headers: hdrs });
+                  console.log("Removed old release APK:", a.name, "-> HTTP", del.status);
+                }
+              }
+            })().catch(e => console.log("Cleanup warning:", e.message));
+          '
+
       - name: Publish Direct-Update APK to GitHub Releases (No Storage Quota Limit)
         uses: softprops/action-gh-release@v3
         with:
@@ -226,7 +330,8 @@ jobs:
           body: |
             Direct in-place upgrade for **Utility PM Mobile** (`com.pioneer.utilitypm`).
             - Version: **${{ env.VER_NAME }}** (`versionCode`: ${{ env.VER_CODE }}, upgrades directly over `6.4.196` / `versionCode 196`)
-            - Logo: Exact original gear + green check logo preserved
+            - Logo: Bright Utility Mobile PM logo (blue gear + cyan smartphone + green checkmark on pure white)
+            - New in v9.5: Mandatory App Update Lock (blocks filling, editing, submitting, or closing PM data whenever a newer APK is available until updated; automatically shows 'Please Update App — Update Available' popup & persists lock offline while still allowing existing queued PMs to auto-sync safely) + Strict Minimum 3-Word Sheet Filling Validation (highlights 1–2 word inputs & row section in red with small popup 'Please fill properly (3 words)' and blocks submit until >= 3 words; Overall Remarks and bottom last observation row remain unaffected) + Fixed 'Integrity guard halted unsafe shrink' auto-sync deadlock (deduplicates legacy duplicate rows safely while preserving every unique machine+month record) + Fixed undefined MONTH_NAMES_3 reference error + Fixed workflow APP_MM bash quote syntax + Fixed Update Banner detection (workflow now auto-detects app version from zip & auto-cleans old release APKs so GitHub API never hides new builds; app scans all recent releases + compares both release name & APK assets + shows exact Installed vs GitHub version on tap + Check App Update button in 🔔 Notification Center) + Accuracy-First Verified Sync (1-record-per-machine-per-month deduplication prevents duplicate Excel logs, post-write commit SHA verification before clearing queue, zero-overwrite integrity guard, stale local status auto-reconciliation, 0-quota ETag 60s calm sync instead of heavy 5s live polling, no stale CDN overwrites) + Multi-Technician Simultaneous Live Sync (5s zero-cache Commit-SHA watcher, exact-ref conflict-free 6-retry merging, zero-overwrite safety guard, collision-proof per-tech session IDs, wait-for-lock instant submit, and 2s post-submit teammate refresh) + True Two-Way Auto-Sync Engine (auto-flushes offline queue instantly when 5G/Wi-Fi returns + continuous 10s auto-sync loop + zero-loss queue removal + 5-retry collision jitter backoff + 15s network timeout + live Auto-Sync ON status pill) + CRITICAL FIX for GH_SYNC_TOKEN / GEMINI_API_KEY / Version injection (fixes global replace bug that caused built-in token to read empty and fail with HTTP 401 on phones) + Live Built-in Token Status badge in Sync Setup + Pure White Mode (locked light theme even when phone Dark Mode is ON) + Push Notifications & Notification Center (Fill Data Improvement alerts, live teammate PM completion & Head closure alerts) + Live Fill Data Quality Coach with 1-tap chips & Improve Weak Points + Fixed HTTP 401 Bad Credentials on technician phones (stops old schedule_live.json sync_token_b64 from overwriting new GH_SYNC_TOKEN + auto-falls back to built-in GH_SYNC_TOKEN on 401) + Fast 15s cross-phone sync + Pre-open live duplicate guard + Fixed false 'Sync failed (HTTP Offline)' bug on 5G/Wi-Fi (handles >1 MB GitHub JSON via Blob API, safe chunked UTF-8 Base64 for Hindi/Unicode, header token sanitizer, real GitHub error messages) + In-App Update Notification Banner & Modal (auto-checks GitHub Releases for new APKs + 1-tap Download & Update) + Zero-Secret Repo Compliance (uses GitHub Secret GH_SYNC_TOKEN cleanly with auto-migration from old expired tokens) + Auto-recover from HTTP 401 dead token (pulls fresh sync_token_b64 from GitHub without auth + auto-retries waiting PMs) + Cross-technician live sync (Sandeep's submitted/complete PMs immediately sync to Mukesh & all phones) + Fixed stuck checklist/review screen on Back button + Android hardware Back button support + 1-Click Auto-Fill & Close PM (Single & Multi-Select) + Visible PM Done Date (C3) = Scheduled PM Date everywhere + Unique lines per machine (no same line on same-type machines, simple 3-6 words, 0 repeats) + Done On / Closed Date always uses PM Schedule Date (on Closed PDF & Excel pm_logs) + Simple & short everyday plant English AI + Offline Fill (3-6 words, 0 repeats) + Critical/Normal PM selector, Assigned Technician auto-fill on Done By (even under Admin login), v7.3 Zero-Repeat AI, Admin View/Edit/PDF, TSG/TFH templates.
             - Tap **Utility-PM-Mobile-${{ env.VER_NAME }}.apk** below to install/update directly on Android.
           files: dist/Utility-PM-Mobile-*.apk
           make_latest: true
